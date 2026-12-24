@@ -6,13 +6,13 @@ Juego de pistas y escalas para dos equipos, con un mazo general de 100 preguntas
 
 1. Descarga o clona el repositorio. Si ya lo tienes, ejecuta `git pull origin main`.
 2. Abre `index.html` con Chrome, Edge o Firefox.
-3. Pulsa «Pantalla completa» si juegas en un televisor.
+3. Pulsa «Pantalla completa» si juegas en un televisor. La interfaz se adapta al ancho y la altura de la pantalla; en pantallas pequeñas puede desplazarse verticalmente para evitar ocultar contenido.
 
 ## Reglas
 
 - Escribe los nombres de los equipos directamente en el marcador.
 - El equipo activo elige a quien dará la pista; todos los demás apartan la mirada ANTES de pulsar «Sacar número».
-- El número secreto se sortea inmediatamente, sin confirmación intermedia. Quien da la pista lo memoriza y pulsa «Ocultar y jugar».
+- El número secreto se sortea inmediatamente, sin confirmación intermedia. Quien da la pista lo memoriza y pulsa «Ocultar y jugar» o la barra espaciadora una vez que termine el sorteo.
 - Da un ejemplo que corresponda a la escala, sin decir el número. Solo su equipo adivina y toca la escala.
 - Pulsa «Revelar respuesta» para registrar el resultado automáticamente. El número elegido aparece en morado y el correcto en verde, con etiquetas claras.
 - El siguiente turno pasa al equipo contrario. También se puede cambiar el equipo activo manualmente antes de sortear.
