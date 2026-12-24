@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102e2c">
+<title>Entre 0 y 10 · Noche en familia</title>
+<style>
+:root{--bg:#102b29;--panel:#173c38;--ink:#fff9e8;--muted:#b5cfc2;--cream:#fff4d8;--dark:#15332f;--gold:#f4cb6d;--pink:#f68d78;--mint:#9be5b7;--border:rgba(255,255,255,.15)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 13% 7%,#29534a 0,transparent 37%),radial-gradient(ellipse at 94% 85%,#64382e 0,transparent 39%),var(--bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer;border:0;color:inherit;touch-action:manipulation}button:focus-visible{outline:3px solid #ffdb87;outline-offset:4px}button:disabled{cursor:not-allowed;opacity:.4}button:not(:disabled):active{transform:scale(.97)}button{transition:all .18s ease}button:not(:disabled):hover{filter:brightness(1.1)}[hidden]{display:none!important}
+.shell{max-width:1350px;margin:auto;padding:25px clamp(15px,4vw,64px) 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:13px;font-size:21px;font-weight:850;letter-spacing:-.8px}.logo{width:48px;height:48px;background:var(--gold);color:var(--dark);border-radius:15px;display:grid;place-items:center;font-size:26px;transform:rotate(-7deg);box-shadow:0 5px 0 #a87236}.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;font-weight:650;margin-top:2px}.topactions{display:flex;gap:8px}.icon-btn,.secondary,.chip{background:#ffffff0d;border:1px solid var(--border);border-radius:13px;padding:10px 14px;font-weight:650}.icon-btn{font-size:15px}.categories{margin:23px 0 19px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}.chip{padding:8px 13px;border-radius:24px;font-size:13px;white-space:nowrap;color:var(--muted)}.chip.active{color:var(--dark);background:var(--mint);border-color:var(--mint)}.main{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:20px;align-items:stretch}.question{position:relative;background:var(--cream);color:var(--dark);border-radius:28px;overflow:hidden;min-height:540px;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 9px 0 #bda985,0 22px 55px #0004}.question:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 100% 0,#f7d6a1 0,transparent 31%)}.question>*{position:relative}.question .meta{display:flex;justify-content:space-between;align-items:center;gap:10px}.cat{display:inline-flex;align-items:center;gap:8px;background:#e8dbc0;border-radius:30px;padding:8px 13px;font-weight:800;font-size:13px}.counter{color:#52665a;font-size:13px;font-weight:750}.question-main{text-align:center;padding:14px 0 20px}.question-icon{font-size:clamp(55px,7vw,90px);line-height:1.2;display:inline-block;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 5px 0 #0001)}.question h1{font-size:clamp(30px,4.25vw,62px);line-height:1.06;letter-spacing:-.055em;margin:12px auto 19px;max-width:780px;font-weight:900;text-wrap:balance}.hint{font-size:16px;color:#53665a;margin:0 auto;max-width:560px;line-height:1.4}.spectrum{padding-top:15px}.endpoints{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px;align-items:flex-end}.endpoint{display:flex;flex-direction:column;gap:4px;font-size:clamp(14px,1.7vw,20px);font-weight:850;max-width:45%;line-height:1.15}.endpoint:last-child{text-align:right}.endpoint b{font-size:35px;line-height:1;color:#b44940}.endpoint:last-child b{color:#24795c}.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px}.tick{background:var(--c);color:#18352c;font-weight:850;font-size:clamp(13px,1.5vw,19px);height:clamp(38px,5vw,60px);border-radius:9px;position:relative;padding:0;box-shadow:0 3px 0 #0002}.tick:disabled{opacity:1;cursor:default}.tick.selected{transform:translateY(-7px);outline:3px solid var(--dark);outline-offset:2px;box-shadow:0 9px 0 #0002}.tick.answer{outline:3px solid #124f39;outline-offset:2px;transform:translateY(-8px);z-index:1}.tick.answer:after{content:"✓";position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:15px;color:#186548}.scale-label{text-align:center;color:#617367;font-size:13px;font-weight:650;margin:22px 0 0;min-height:18px}.side{background:var(--panel);border:1px solid var(--border);border-radius:28px;display:flex;flex-direction:column;gap:17px;padding:23px;box-shadow:0 18px 40px #0002}.round-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:750}.score{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#ffffff08;border:1px solid #ffffff14;padding:12px;border-radius:14px}.stat strong{display:block;font-size:29px;line-height:1.15;color:var(--gold);font-variant-numeric:tabular-nums}.stat small{font-size:12px;color:var(--muted)}.secret-box{background:#102b29;border:1px dashed #ffffff46;border-radius:20px;min-height:154px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:16px;position:relative;overflow:hidden}.lock{font-size:40px;line-height:1.15}.secret-box strong{font-size:20px}.secret-box small{color:var(--muted);font-size:13px;line-height:1.4}.primary{background:var(--gold);color:var(--dark);font-weight:900;font-size:17px;border-radius:15px;padding:17px 12px;box-shadow:0 5px 0 #aa7532;width:100%}.primary.reveal{background:var(--mint);box-shadow:0 5px 0 #4c9265}.secondary{width:100%;font-size:14px;padding:12px}.side .instructions{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}.timerline{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:12px;margin-top:auto;gap:8px}.timer{font-weight:800;font-size:21px;letter-spacing:1px;font-variant-numeric:tabular-nums}.timer.urgent{color:var(--pink)}.timerline button{padding:8px 10px;font-size:12px}.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:25px;color:var(--muted);font-size:12px}.footer button{background:none;color:var(--muted);text-decoration:underline}.progress{height:6px;border-radius:9px;background:#ffffff18;overflow:hidden;margin-top:7px}.progress i{display:block;height:100%;background:var(--mint);border-radius:9px;transition:width .4s}.overlay{position:fixed;inset:0;z-index:20;background:#091b19f5;display:grid;place-items:center;padding:18px;backdrop-filter:blur(20px)}.modal{width:min(480px,100%);background:#21423d;border:1px solid #ffffff30;border-radius:28px;padding:32px 25px;box-shadow:0 30px 90px #0008;text-align:center}.modal h2{margin:12px 0;font-size:30px;letter-spacing:-1px}.modal p{color:var(--muted);line-height:1.5}.modal .primary{margin:12px 0 8px}.modal .secondary{margin-top:8px}.secret-number{font-size:clamp(105px,25vw,170px);font-weight:900;line-height:1.05;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.08em;margin:10px 0}.result-text{font-size:14px;color:var(--mint);font-weight:800;text-align:center;margin:0}.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99}.confetti i{position:absolute;top:-20px;width:9px;height:15px;background:var(--color);animation:fall var(--duration) linear forwards;left:var(--x);transform:rotate(var(--r));border-radius:2px}.card-in{animation:cardIn .36s cubic-bezier(.2,.8,.3,1)}.pop{animation:pop .35s cubic-bezier(.12,.8,.3,1.45)}@keyframes bob{50%{transform:translateY(-7px) rotate(4deg)}}@keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}@keyframes pop{from{transform:scale(.6);opacity:.4}to{transform:scale(1);opacity:1}}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(680deg);opacity:.1}}
+@media(max-width:950px){.main{grid-template-columns:1fr}.question{min-height:430px}.side{display:grid;grid-template-columns:1fr 1fr;gap:12px}.round-head,.score,.timerline{grid-column:1/-1}.secret-box{grid-column:1/-1;min-height:100px}.side .instructions,.result-text{grid-column:1/-1}.timerline{margin:0}.question h1{font-size:clamp(30px,6vw,54px)}}@media(max-width:520px){.shell{padding:16px 11px}.brand{font-size:16px}.logo{width:38px;height:38px;font-size:20px;border-radius:12px}.brand small{font-size:8px}.icon-btn{padding:9px;font-size:13px}.categories{flex-wrap:nowrap;overflow-x:auto;margin:18px 0;padding-bottom:8px}.question{padding:20px 15px;min-height:410px;border-radius:23px}.question h1{font-size:35px}.scale{gap:3px}.tick{border-radius:6px}.hint{font-size:14px}.side{padding:15px;border-radius:23px}.footer{font-size:11px}.modal{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand"><span class="logo" aria-hidden="true">✳</span><div>Entre 0 y 10<small>Navidad en familia</small></div></div><div class="topactions"><button class="icon-btn" id="rulesBtn" title="Cómo jugar">? Reglas</button><button class="icon-btn" id="fullBtn" title="Pantalla completa">⛶ <span>Pantalla completa</span></button></div></header>
+<nav class="categories" id="categories" aria-label="Filtrar categorías"></nav>
+<main class="main">
+<section class="question" id="question" aria-label="Pregunta de la ronda">
+<div class="meta"><span class="cat" id="category"></span><span class="counter" id="deckCount"></span></div>
+<div class="question-main"><div class="question-icon" id="questionIcon" aria-hidden="true"></div><h1 id="prompt"></h1><p class="hint">Da un ejemplo que encaje con el número secreto, sin decir el número.</p></div>
+<div class="spectrum"><div class="endpoints"><div class="endpoint"><b>0</b><span id="low"></span></div><div class="endpoint"><b>10</b><span id="high"></span></div></div><div class="scale" id="scale" aria-label="Elige el número del 0 al 10"></div><p class="scale-label" id="scaleLabel">La escala se activa después de guardar el número secreto.</p></div>
+</section>
+<aside class="side" aria-label="Controles del juego">
+<div class="round-head"><span id="round">RONDA 01</span><span id="phaseText">Preparación</span></div>
+<div class="score"><div class="stat"><strong id="points">0</strong><small>Puntos familia</small></div><div class="stat"><strong id="hits">0</strong><small>Aciertos exactos</small></div></div>
+<div class="secret-box" id="secretBox"><span class="lock" id="secretIcon">🔒</span><strong id="secretTitle">Número secreto</strong><small id="secretSub">Solo lo verá quien dé la pista.</small></div>
+<button class="primary" id="action">🎲 Sacar número secreto</button>
+<button class="secondary" id="next">↻ Cambiar pregunta</button>
+<p class="result-text" id="result" aria-live="polite" hidden></p>
+<p class="instructions" id="instruction">Elijan a una persona para dar la pista. El resto aparta la mirada mientras esa persona saca el número.</p>
+<div class="timerline"><span class="timer" id="timer">01:00</span><div><button class="icon-btn" id="timerBtn">▶ Tiempo</button> <button class="icon-btn" id="timerReset" aria-label="Reiniciar temporizador">↺</button></div></div>
+</aside>
+</main>
+<footer class="footer"><div style="flex:1;max-width:340px"><span id="progressText"></span><div class="progress"><i id="progressBar"></i></div></div><button id="resetGame">Reiniciar partida</button></footer>
+</div>
+<div class="overlay" id="secretOverlay" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="privateHeading"><div id="privateReady"><div style="font-size:57px">🤫</div><h2 id="privateHeading">¡Que nadie mire!</h2><p>Solo la persona que da la pista puede ver el número. Cuando todos estén listos, sortéalo.</p><button class="primary" id="draw">🎲 Sortear ahora</button><button class="secondary" id="cancelSecret">Volver</button></div><div id="privateValue" hidden><p>Tu número secreto es</p><div class="secret-number" id="privateNumber" aria-live="polite">?</div><p id="secretMeaning"></p><button class="primary" id="hideSecret" disabled>🔒 Ocultar y jugar</button></div></section></div>
+<div class="overlay" id="rulesOverlay" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle"><div style="font-size:46px">🎉</div><h2 id="rulesTitle">¿Cómo se juega?</h2><div style="text-align:left;color:var(--muted);line-height:1.65"><ol><li>Una persona mira el número secreto.</li><li>Da un ejemplo que se acerque a ese número según la escala. ¡Nada de decir el número!</li><li>La familia debate y selecciona un número entre 0 y 10.</li><li>Revelen la respuesta y ganen puntos: exacto = 3, a 1 = 2, a 2 = 1.</li><li>Cambien de persona y pasen a otra pregunta.</li></ol><p>Ejemplo: comida en el carro, 0 = difícil y 10 = fácil. Si sale 9, podrías decir «una empanada».</p></div><button class="primary" id="closeRules">¡A jugar!</button></section></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<script>
+"use strict";
+const groups=[
+["Comida","🍽️",[
+["Comida para comer en el carro","Difícil de comer","Súper fácil","🚗"],
+["Algo para desayunar un domingo","Muy triste","Desayuno de campeón","🥞"],
+["Comida que pedirías a domicilio","Mala idea","Pedido perfecto","🛵"],
+["Sabor de helado para sorprender a alguien","Muy común","Inesperadísimo","🍦"],
+["Un ingrediente para una pizza","Horrible combinación","Combinación legendaria","🍕"],
+["Comida para una primera cita","Muy incómoda","Ideal para conquistar","💘"],
+["Algo para comer a medianoche","No se me antoja","Irresistible","🌙"],
+["Comida que llevarías a un paseo","Difícil de transportar","Perfecta para llevar","🧺"],
+["Una bebida en un día de calor","Nada refrescante","Refresca el alma","🧊"],
+["Un plato para impresionar a la familia","Cero esfuerzo","Chef de estrella","👨‍🍳"]]],
+["Navidad","🎄",[
+["Regalo de amigo secreto","Decepción total","El mejor regalo","🎁"],
+["Algo que podría decorar el árbol","Muy raro","Perfectamente navideño","🎄"],
+["Una actividad después de la cena del 24","Aburridísima","Fiesta inolvidable","🎉"],
+["Un lugar para pasar Navidad","Cero ambiente","Navidad de película","🏠"],
+["Algo que podría decir Papá Noel al llegar","Normalísimo","Muy inesperado","🎅"],
+["Un plato para la cena navideña","Nadie lo pediría","Todos quieren repetir","🍽️"],
+["Un disfraz para la cena de Navidad","Muy discreto","Se roba todas las miradas","🦌"],
+["Una excusa para llegar tarde a la cena","Nada creíble","Totalmente creíble","🕰️"],
+["Algo que llevarías a una novena","Poco útil","Salva la noche","🕯️"],
+["Una tradición familiar de diciembre","Facilísima de cambiar","Sagrada e intocable","✨"]]],
+["Vida diaria","🏡",[
+["Una tarea de la casa","Qué pereza","Hasta la disfruto","🧹"],
+["Algo que se te puede olvidar al salir","No pasa nada","Regreso inmediatamente","🔑"],
+["Una excusa para no salir de casa","Poco convincente","Imposible discutirla","🛋️"],
+["Algo que compras por internet","Sin riesgo","Compra muy arriesgada","📦"],
+["Una cosa que haces al despertar","Lentamente","En tiempo récord","⏰"],
+["Un ruido que escuchas en casa","Totalmente relajante","Desesperante","🔔"],
+["Algo que podría haber en una nevera","Nada sorprendente","¿Cómo llegó eso ahí?","🧀"],
+["Un objeto que prestas a un amigo","Lo presto sin pensar","No lo presto ni loco","🤝"],
+["Una cosa que llevarías si llueve","Completamente inútil","Imprescindible","🌧️"],
+["Un lugar para encontrar las llaves perdidas","Muy probable","Absolutamente absurdo","🔎"]]],
+["Colombia","🇨🇴",[
+["Un plato colombiano para un extranjero","Difícil de explicar","Le encantará de una","🥘"],
+["Algo típico que llevarías de Colombia al exterior","Difícil de empacar","Recuerdo perfecto","🧳"],
+["Plan para un domingo en Bogotá","Nada emocionante","Planazo","🏙️"],
+["Una palabra colombiana que enseñarías a un turista","Fácil de entender","Muy difícil de explicar","💬"],
+["Un lugar de Colombia para ir de vacaciones","Plan tranquilo","Aventura total","🏞️"],
+["Una fruta colombiana","Fácil de pelar","Todo un desafío","🥭"],
+["Una cosa que comprarías en una tienda de barrio","Nada urgente","Resuelve la emergencia","🏪"],
+["Un lugar para comer una empanada","Muy incómodo","Ideal","🥟"],
+["Un detalle que llevarías a una visita familiar","Muy inesperado","Clásico colombiano","☕"],
+["Una actividad en una fiesta colombiana","Muy tranquila","Se arma la rumba","💃"]]],
+["Viajes","✈️",[
+["Algo para llevar en una maleta de mano","Inútil","Indispensable","🧳"],
+["Un destino para unas vacaciones","Muy tranquilo","Lleno de aventuras","🗺️"],
+["Un plan durante una escala larga","Aburrido","Aprovechas cada minuto","🛫"],
+["Una forma de cruzar una ciudad","Muy lenta","Rapidísima","🚲"],
+["Un compañero para un viaje largo","Pesadilla","Compañero ideal","🤝"],
+["Una cosa que podría pasar en un hotel","Normalísima","Historia para contar toda la vida","🏨"],
+["Un lugar para quedarse dormido","Muy incómodo","El paraíso","💤"],
+["Un souvenir de vacaciones","Se queda en un cajón","Tesoro para siempre","🎁"],
+["Un plan para hacer en la playa","Muy relajado","Agotador","🏖️"],
+["Algo que puedes olvidar en el aeropuerto","Sin importancia","Vuelves corriendo","🎫"]]],
+["Animales","🐾",[
+["Un animal como mascota","Muy difícil de cuidar","Súper fácil de cuidar","🐈"],
+["Un animal para una carrera","Lentísimo","Rapidísimo","🐇"],
+["Un animal que te encuentras en el jardín","Nada preocupante","Salgo corriendo","🐍"],
+["Un animal para ser guardián de una casa","No intimida a nadie","Imponente","🐕"],
+["Un animal que sería buen compañero de cuarto","Terrible convivencia","Compañero perfecto","🦥"],
+["Un animal que ves de noche","Normal verlo","Qué sorpresa","🦉"],
+["Un animal que sería famoso en redes sociales","Cero carisma","Viral seguro","🐒"],
+["Un sonido de un animal","Relajante","Despertaría a todo el barrio","🐦"],
+["Un animal para un concurso de belleza","Pocas posibilidades","Gana sin duda","🦚"],
+["Un animal que te gustaría observar en libertad","Me es indiferente","Sueño cumplido","🐋"]]],
+["Diversión","🎬",[
+["Una película para ver con la familia","Todos se duermen","Todos enganchados","🍿"],
+["Un juego para una reunión","Muy aburrido","Risas garantizadas","🎲"],
+["Un disfraz para Halloween","Facilísimo de reconocer","Nadie adivina qué eres","🎭"],
+["Una actividad para una tarde lluviosa","Muy aburrida","Súper divertida","☔"],
+["Un reto para un concurso de talentos","Cero dificultad","Imposible sin entrenar","🏆"],
+["Una canción para bailar en una fiesta","Nadie se levanta","Todos a la pista","🪩"],
+["Un deporte para jugar en familia","Muy tranquilo","Pura adrenalina","⚽"],
+["Una serie para ver de un tirón","No pasas del primer capítulo","Terminas la temporada","📺"],
+["Una actividad para una fiesta infantil","Caos total","Perfectamente organizada","🎈"],
+["Un tema para un karaoke","Fácil de cantar","Solo para profesionales","🎤"]]],
+["Personas","👥",[
+["Una profesión para alguien muy paciente","No requiere paciencia","Paciencia infinita","🧑‍🏫"],
+["Una cualidad de un buen vecino","Poco importante","Fundamental","🏘️"],
+["Un gesto de cariño","Muy discreto","Gran demostración de amor","💛"],
+["Una cosa que diría una persona optimista","Apenas positiva","Optimismo extremo","🌞"],
+["Un tema para hablar con un desconocido","Muy incómodo","Rompe el hielo","💬"],
+["Una habilidad para sobrevivir a una reunión familiar","Inútil","Superpoder","🦸"],
+["Una cosa que haces para impresionar","Da vergüenza","Deja a todos sin palabras","🌟"],
+["Un buen nombre para una mascota","Muy serio","Hace reír a todos","🐶"],
+["Una razón para llamar a tu mejor amigo","Pequeña tontería","Gran emergencia","📞"],
+["Un cumplido para alguien","Sin mucha emoción","Día automáticamente mejor","🥰"]]],
+["Imaginación","🚀",[
+["Un superpoder para la vida diaria","Nada práctico","Soluciona todo","🦸"],
+["Un objeto para llevar a una isla desierta","Totalmente inútil","Te salva la vida","🏝️"],
+["Una máquina que inventarías","Absolutamente absurda","Revoluciona el mundo","⚙️"],
+["Un lugar para esconder un tesoro","Fácil de encontrar","Nadie lo encuentra","🗝️"],
+["Un personaje para una misión espacial","Pésima elección","Comandante ideal","🚀"],
+["Un deseo que pedirías a un genio","Muy pequeño","Cambia tu vida","🧞"],
+["Un objeto que podría hablar","Conversación aburrida","Tiene muchos secretos","🗣️"],
+["Una cosa que harías si fueras invisible","Normalita","Muy creativa","👻"],
+["Un invento para llegar a tiempo","Poco práctico","Infalible","⏱️"],
+["Un objeto para regalarle a un extraterrestre","Nada interesante","Le explica la humanidad","👽"]]],
+["Dilemas","⚡",[
+["Una cosa que harías por un millón de pesos","Ni lo dudo","Me lo pensaría mucho","💰"],
+["Una cosa que podrías hacer sin celular","No duraría ni una hora","Podría hacerlo todo el día","📱"],
+["Algo que vale la pena aprender","Poco útil","Cambia tu vida","📚"],
+["Una actividad para hacer sin experiencia","Me lanzo de una","Necesito entrenamiento","🎯"],
+["Una cosa que pagarías por no hacer","La hago sin problema","Toma mi dinero","💸"],
+["Un lujo para tener en casa","Me parece innecesario","Lo quiero ya","🏠"],
+["Un sitio para vivir durante un año","Me costaría mucho","Me mudaría mañana","🌍"],
+["Algo que podrías compartir con diez personas","Difícil de repartir","Perfecto para compartir","🤲"],
+["Una cosa que puedes hacer bajo presión","Me bloqueo","Funciono perfectamente","⏳"],
+["Un motivo para celebrar entre semana","Nada extraordinario","Merece una fiesta","🥳"]]]
+];
+const bank=groups.flatMap(([cat,icon,rows])=>rows.map(([prompt,low,high,emoji],i)=>({id:cat+"-"+i,cat,icon,prompt,low,high,emoji})));
+const $=id=>document.getElementById(id);
+const colors=["#ea8a79","#f19d82","#f5b088","#f7c48b","#f4d389","#eee08e","#dbe59b","#c4e6a5","#a9dfac","#92d8aa","#7bcfa3"];
+let category="Todas",used=new Set(),card,secret=null,guess=null,phase="ready",round=1,points=0,hits=0,seconds=60,timerId=null,drawId=null;
+const random=n=>Math.floor(Math.random()*n);
+function buildCategories(){const nav=$("categories");nav.replaceChildren();for(const [name,icon] of [["Todas","✦"],...groups]){let b=document.createElement("button");b.className="chip"+(category===name?" active":"");b.textContent=icon+" "+name;b.setAttribute("aria-pressed",String(category===name));b.onclick=()=>{if(name===category)return;category=name;buildCategories();updateProgress();if(phase==="ready"){newCard(false)}else{$("instruction").textContent="Filtro guardado para la siguiente pregunta. Terminen esta ronda o cámbienla.";}};nav.append(b)}}
+function updateProgress(){let pool=bank.filter(q=>category==="Todas"||q.cat===category);let count=pool.filter(q=>used.has(q.id)).length;$("deckCount").textContent=(pool.length-count)+" restantes";$("progressText").textContent=count+" / "+pool.length+" retos vistos · "+category;$("progressBar").style.width=(100*count/pool.length)+"%"}
+function newCard(increment=true){stopTimer(true);clearInterval(drawId);drawId=null;let pool=bank.filter(q=>category==="Todas"||q.cat===category),remaining=pool.filter(q=>!used.has(q.id));if(!remaining.length){pool.forEach(q=>used.delete(q.id));remaining=pool.slice();if(card&&remaining.length>1)remaining=remaining.filter(q=>q.id!==card.id)}card=remaining[random(remaining.length)];used.add(card.id);if(increment)round++;secret=null;guess=null;phase="ready";$("category").textContent=card.icon+" "+card.cat;$("questionIcon").textContent=card.emoji;$("prompt").textContent=card.prompt;$("low").textContent=card.low;$("high").textContent=card.high;$("question").classList.remove("card-in");void $("question").offsetWidth;$("question").classList.add("card-in");updateProgress();render()}
+function render(){let ready=phase==="ready",playing=phase==="playing",revealed=phase==="revealed";$("round").textContent="RONDA "+String(round).padStart(2,"0");$("points").textContent=points;$("hits").textContent=hits;$("phaseText").textContent=ready?"Preparación":playing?"Adivinando":"Resultado";$("secretIcon").textContent=ready?"🔒":playing?"🤫":String(secret);$("secretIcon").style.color=revealed?"var(--gold)":"";$("secretIcon").style.fontWeight=revealed?"900":"";$("secretTitle").textContent=ready?"Número secreto":playing?"Pista en juego":"Número correcto";$("secretSub").textContent=ready?"Solo lo verá quien dé la pista.":playing?"La familia puede mirar la pantalla.":"Tu familia eligió "+guess+".";let a=$("action");a.classList.toggle("reveal",!ready);a.textContent=ready?"🎲 Sacar número secreto":playing?"✨ Revelar respuesta":"→ Siguiente ronda";a.disabled=playing&&guess===null;$("next").textContent=ready?"↻ Cambiar pregunta":playing?"↻ Saltar ronda":"↻ Otra pregunta";$("next").hidden=revealed;$("result").hidden=!revealed;$("instruction").textContent=ready?"Elijan a una persona para dar la pista. El resto aparta la mirada mientras esa persona saca el número.":playing?"Da tu pista en voz alta. La familia debate y elige un número de la escala.": "¡Cambien de persona y sigan jugando!";$("scaleLabel").textContent=ready?"La escala se activa después de guardar el número secreto.":playing?(guess===null?"Familia: elijan su número tocando la escala.":"La familia eligió "+guess+". ¿Listos para revelar?"):"✓ Número secreto · contorno oscuro: elección de la familia";for(let i=0;i<11;i++){let b=$("tick"+i);b.disabled=!playing;b.classList.toggle("selected",guess===i);b.classList.toggle("answer",revealed&&secret===i);b.setAttribute("aria-pressed",String(guess===i))}}
+for(let i=0;i<=10;i++){let b=document.createElement("button");b.id="tick"+i;b.className="tick";b.style.setProperty("--c",colors[i]);b.textContent=i;b.setAttribute("aria-label","Elegir "+i);b.onclick=()=>{if(phase!=="playing")return;guess=i;render()};$("scale").append(b)}
+function openSecret(){if(phase!=="ready")return;$("privateReady").hidden=false;$("privateValue").hidden=true;$("secretOverlay").hidden=false;$("draw").focus()}
+function closeSecret(){if(drawId!==null)return;$("secretOverlay").hidden=true;$("action").focus()}
+$("draw").onclick=()=>{if(drawId!==null||phase!=="ready")return;secret=random(11);$("privateReady").hidden=true;$("privateValue").hidden=false;$("hideSecret").disabled=true;$("privateNumber").textContent="?";$("secretMeaning").textContent="Sorteando…";let t=0;drawId=setInterval(()=>{$("privateNumber").textContent=random(11);if(++t>=13){clearInterval(drawId);drawId=null;$("privateNumber").textContent=secret;$("privateNumber").classList.remove("pop");void $("privateNumber").offsetWidth;$("privateNumber").classList.add("pop");$("secretMeaning").textContent=secret===0?card.low:secret===10?card.high:"Entre «"+card.low+"» y «"+card.high+"».";$("hideSecret").disabled=false;$("hideSecret").focus()}},65)};
+$("cancelSecret").onclick=closeSecret;
+$("hideSecret").onclick=()=>{if(secret===null||drawId!==null)return;$("privateNumber").textContent="?";$("secretMeaning").textContent="";$("secretOverlay").hidden=true;phase="playing";render();$("scale").scrollIntoView({block:"nearest",behavior:"smooth"});$("tick5").focus({preventScroll:true})};
+function reveal(){if(phase!=="playing"||guess===null)return;phase="revealed";stopTimer(false);let diff=Math.abs(guess-secret),earned=Math.max(0,3-diff);points+=earned;if(diff===0)hits++;render();$("result").textContent=diff===0?"🎉 ¡Exacto! +3 puntos":diff===1?"🔥 ¡Casi perfecto! +2 puntos":diff===2?"👏 ¡Muy cerca! +1 punto":"¡Buen intento! Diferencia: "+diff;$("secretIcon").classList.remove("pop");void $("secretIcon").offsetWidth;$("secretIcon").classList.add("pop");if(earned)confetti(diff===0?95:42)}
+$("action").onclick=()=>phase==="ready"?openSecret():phase==="playing"?reveal():newCard();
+$("next").onclick=()=>{if(phase==="playing"&&!confirm("¿Saltar esta ronda sin sumar puntos?"))return;newCard()};
+function confetti(n){let el=$("confetti");el.replaceChildren();for(let i=0;i<n;i++){let p=document.createElement("i");p.style.cssText="--x:"+random(100)+"%;--color:"+["#f4cb6d","#f68d78","#9be5b7","#fff4d8"][random(4)]+";--duration:"+(1.7+Math.random()*2)+"s;--r:"+random(360)+"deg;--drift:"+(random(260)-130)+"px";p.style.animationDelay=random(500)+"ms";el.append(p)}setTimeout(()=>el.replaceChildren(),4500)}
+function renderTimer(){$("timer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");$("timer").classList.toggle("urgent",seconds<=10);$("timerBtn").textContent=timerId?"Ⅱ Pausa":seconds===0?"▶ Otra vez":"▶ Tiempo"}
+let deadline=0;function stopTimer(reset){if(timerId)clearInterval(timerId);timerId=null;if(reset)seconds=60;renderTimer()}
+$("timerBtn").onclick=()=>{if(timerId){stopTimer(false);return}if(!seconds)seconds=60;deadline=Date.now()+seconds*1000;timerId=setInterval(()=>{seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));if(!seconds)stopTimer(false);else renderTimer()},150);renderTimer()};
+$("timerReset").onclick=()=>stopTimer(true);
+$("rulesBtn").onclick=()=>{$("rulesOverlay").hidden=false;$("closeRules").focus()};$("closeRules").onclick=()=>{$("rulesOverlay").hidden=true;$("rulesBtn").focus()};
+$("fullBtn").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(e){alert("Puedes activar pantalla completa con F11.")}};document.addEventListener("fullscreenchange",()=>{$("fullBtn").innerHTML=document.fullscreenElement?"⛶ Salir de pantalla completa":"⛶ Pantalla completa"});
+$("resetGame").onclick=()=>{if(!confirm("¿Reiniciar los puntos, rondas y preguntas vistas?"))return;used.clear();points=hits=0;round=1;category="Todas";buildCategories();newCard(false)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("rulesOverlay").hidden){$("closeRules").click()}else if(e.key==="Escape"&&!$("secretOverlay").hidden&&!$("privateReady").hidden){closeSecret()}if(e.key==="Tab"){const overlay=!$("secretOverlay").hidden?$("secretOverlay"):!$("rulesOverlay").hidden?$("rulesOverlay"):null;if(overlay){const buttons=[...overlay.querySelectorAll("button:not(:disabled)")].filter(b=>b.offsetParent!==null);if(!buttons.length){e.preventDefault();return}if(e.shiftKey&&document.activeElement===buttons[0]){e.preventDefault();buttons.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===buttons.at(-1)){e.preventDefault();buttons[0].focus()}}}});
+buildCategories();newCard(false);
+</script>
+</body>
+</html>
