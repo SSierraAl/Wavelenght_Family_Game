@@ -31,7 +31,7 @@ Puntos = 5 − |respuesta − número secreto|.
 
 El historial registra las rondas, el equipo, el número secreto, la respuesta y los puntos. Permite ajustes manuales de +1 o −1 y deshacer el último registro. El marcador y el historial se guardan localmente cuando el navegador lo permite. Al recargar, se prepara una pregunta nueva; no se mantiene el número secreto de una ronda en curso.
 
-El temporizador es opcional y se puede configurar de 5 a 600 segundos (60 por defecto). La duración se conserva entre rondas y se guarda localmente si el navegador lo permite. El mazo general no repite preguntas hasta agotarse. Cada número secreto se sortea de manera independiente, con la misma probabilidad para los 11 valores (0 a 10), usando Web Crypto con muestreo por rechazo cuando está disponible y Math.random como respaldo. Los números pueden repetirse. «Reiniciar partida» borra el marcador y el historial.
+Al iniciar el temporizador suena un tic-tac continuo; al agotarse, un timbre de tres golpes. Se detiene con pausa, reinicio o revelación. El botón 🔊 Sonido permite silenciar los efectos sin afectar la cuenta atrás. Los efectos están incorporados al HTML y funcionan sin internet. El temporizador es opcional y se puede configurar de 5 a 600 segundos (60 por defecto). La duración se conserva entre rondas y se guarda localmente si el navegador lo permite. El mazo general no repite preguntas hasta agotarse. Cada número secreto se sortea de manera independiente, con la misma probabilidad para los 11 valores (0 a 10), usando Web Crypto con muestreo por rechazo cuando está disponible y Math.random como respaldo. Los números pueden repetirse. «Reiniciar partida» borra el marcador y el historial.
 
 ## Personalizar
 
