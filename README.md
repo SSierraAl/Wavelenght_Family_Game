@@ -1,6 +1,6 @@
 # Entre 0 y 10 🎄 — torneo familiar
 
-Juego de pistas y escalas para dos equipos, con 100 preguntas originales en diez categorías. Funciona sin conexión y sin instalar nada.
+Juego de pistas y escalas para dos equipos, con un mazo general de 100 preguntas originales. Funciona sin conexión y sin instalar nada.
 
 ## Jugar en Windows
 
@@ -14,7 +14,7 @@ Juego de pistas y escalas para dos equipos, con 100 preguntas originales en diez
 - El equipo activo elige a quien dará la pista; todos los demás apartan la mirada ANTES de pulsar «Sacar número».
 - El número secreto se sortea inmediatamente, sin confirmación intermedia. Quien da la pista lo memoriza y pulsa «Ocultar y jugar».
 - Da un ejemplo que corresponda a la escala, sin decir el número. Solo su equipo adivina y toca la escala.
-- Pulsa «Revelar respuesta» para registrar el resultado automáticamente.
+- Pulsa «Revelar respuesta» para registrar el resultado automáticamente. El número elegido aparece en morado y el correcto en verde, con etiquetas claras.
 - El siguiente turno pasa al equipo contrario. También se puede cambiar el equipo activo manualmente antes de sortear.
 
 Puntos = 5 − |respuesta − número secreto|.
@@ -31,7 +31,7 @@ Puntos = 5 − |respuesta − número secreto|.
 
 El historial registra las rondas, el equipo, el número secreto, la respuesta y los puntos. Permite ajustes manuales de +1 o −1 y deshacer el último registro. El marcador y el historial se guardan localmente cuando el navegador lo permite. Al recargar, se prepara una pregunta nueva; no se mantiene el número secreto de una ronda en curso.
 
-El temporizador de 60 segundos es opcional. Las preguntas aleatorias no se repiten hasta agotar la categoría seleccionada. «Reiniciar partida» borra el marcador y el historial.
+El temporizador es opcional y se puede configurar de 5 a 600 segundos (60 por defecto). La duración se conserva entre rondas y se guarda localmente si el navegador lo permite. El mazo general no repite preguntas hasta agotarse. Cada número secreto se sortea de manera independiente, con la misma probabilidad para los 11 valores (0 a 10), usando Web Crypto con muestreo por rechazo cuando está disponible y Math.random como respaldo. Los números pueden repetirse. «Reiniciar partida» borra el marcador y el historial.
 
 ## Personalizar
 
