@@ -1,26 +1,38 @@
-# Entre 0 y 10 🎄
+# Entre 0 y 10 🎄 — torneo familiar
 
-Un juego de pistas y escalas para toda la familia, con 100 preguntas originales en 10 categorías. Funciona sin conexión: HTML, CSS y JavaScript en un solo archivo.
+Juego de pistas y escalas para dos equipos, con 100 preguntas originales en diez categorías. Funciona sin conexión y sin instalar nada.
 
 ## Jugar en Windows
 
-1. Descarga o clona este repositorio.
-2. Abre `index.html` con Chrome, Edge o Firefox (doble clic).
-3. Activa «Pantalla completa» si lo vas a proyectar en un televisor.
-
-No necesitas instalar Node.js, Python, dependencias ni iniciar un servidor.
+1. Descarga o clona el repositorio. Si ya lo tienes, ejecuta `git pull origin main`.
+2. Abre `index.html` con Chrome, Edge o Firefox.
+3. Pulsa «Pantalla completa» si juegas en un televisor.
 
 ## Reglas
 
-1. El juego propone una pregunta aleatoria y una escala de 0 a 10.
-2. Una persona pulsa «Sacar número secreto», pide a los demás que no miren y sortea un número.
-3. Cuando lo memoriza, pulsa «Ocultar y jugar». Da una pista: un ejemplo que encaje en la escala.
-4. La familia discute y selecciona el número que cree correcto.
-5. Pulsa «Revelar respuesta». Exacto: 3 puntos; diferencia de 1: 2 puntos; diferencia de 2: 1 punto.
-6. Cambia de persona y sigue con otra ronda.
+- Escribe los nombres de los equipos directamente en el marcador.
+- El equipo activo elige a quien dará la pista; todos los demás apartan la mirada ANTES de pulsar «Sacar número».
+- El número secreto se sortea inmediatamente, sin confirmación intermedia. Quien da la pista lo memoriza y pulsa «Ocultar y jugar».
+- Da un ejemplo que corresponda a la escala, sin decir el número. Solo su equipo adivina y toca la escala.
+- Pulsa «Revelar respuesta» para registrar el resultado automáticamente.
+- El siguiente turno pasa al equipo contrario. También se puede cambiar el equipo activo manualmente antes de sortear.
 
-Puedes filtrar preguntas por categoría, saltar una ronda o usar el temporizador opcional de 60 segundos. Las preguntas no se repiten hasta agotar la categoría seleccionada. El marcador se conserva mientras la pestaña permanezca abierta; recargar empieza una partida nueva.
+Puntos = 5 − |respuesta − número secreto|.
+
+| Distancia | Puntos |
+|---:|---:|
+| 0 | +5 |
+| 1 | +4 |
+| 2 | +3 |
+| 3 | +2 |
+| 4 | +1 |
+| 5 | 0 |
+| 6 a 10 | −1 a −5 |
+
+El historial registra las rondas, el equipo, el número secreto, la respuesta y los puntos. Permite ajustes manuales de +1 o −1 y deshacer el último registro. El marcador y el historial se guardan localmente cuando el navegador lo permite. Al recargar, se prepara una pregunta nueva; no se mantiene el número secreto de una ronda en curso.
+
+El temporizador de 60 segundos es opcional. Las preguntas aleatorias no se repiten hasta agotar la categoría seleccionada. «Reiniciar partida» borra el marcador y el historial.
 
 ## Personalizar
 
-El banco de preguntas está en la constante `groups` en `index.html`. Cada entrada incluye el enunciado, los extremos 0 y 10 y un emoji. Puedes añadir nuevas categorías y preguntas ahí.
+El banco de preguntas está en la constante `groups` de `index.html`. Cada entrada contiene el enunciado, los extremos 0 y 10 y un emoji.
