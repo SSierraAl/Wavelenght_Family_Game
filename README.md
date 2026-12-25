@@ -43,7 +43,7 @@ No abras una segunda copia de `index.html` manualmente: esa copia sería una par
 | 9 | −7 |
 | 10 | −8 |
 
-Al revelar, el panel muestra en grande los puntos ganados o perdidos de esa ronda y el total actualizado del equipo. El marcador también identifica el cambio con una etiqueta de color. Aparece también una de 90 frases divertidas, repartidas en cinco niveles de distancia, incluidas 30 para distancia 1 y 30 para distancia 2. No se repiten dentro de un nivel hasta agotar sus frases. La misma frase se muestra en control y proyección. Los puntos se registran una sola vez y se conservan hasta empezar la próxima ronda. El sistema nuevo se aplica a las rondas nuevas; los resultados registrados anteriormente no se recalculan.
+Al revelar, el panel muestra en grande los puntos ganados o perdidos de esa ronda y el total actualizado del equipo. El marcador también identifica el cambio con una etiqueta de color. Aparece también una de 100 frases divertidas, repartidas en cinco niveles de distancia, incluidas 30 para distancia 1 y 30 para distancia 2. No se repiten dentro de un nivel hasta agotar sus frases. La misma frase se muestra en control y proyección. Los puntos se registran una sola vez y se conservan hasta empezar la próxima ronda. El sistema nuevo se aplica a las rondas nuevas; los resultados registrados anteriormente no se recalculan.
 
 El historial registra las rondas, el equipo, el número secreto, la respuesta y los puntos. Permite ajustes manuales de +1 o −1 y deshacer el último registro. El marcador y el historial se guardan localmente cuando el navegador lo permite. Al recargar, se prepara una pregunta nueva; no se mantiene el número secreto de una ronda en curso.
 
