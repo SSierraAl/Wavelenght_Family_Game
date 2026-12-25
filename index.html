@@ -284,106 +284,117 @@ const random=n=>{if(!Number.isInteger(n)||n<1||n>4294967296)throw new RangeError
 const signed=n=>n>0?"+"+n:String(n);
 const roundPoints=distance=>distance<=2?5-2*distance:2-distance;
 const reactionGroups=[
-[
-"¡¿Ustedes son mentalistas?! 🔮",
-"¡Están conectados por Wi-Fi cerebral! 🧠",
-"¡Eso fue telepatía familiar! ✨",
-"¡Denle un premio a ese cerebro! 🏆",
-"¡Ni una calculadora habría sido más precisa!",
-"¡Les falta cobrar por leer la mente!",
-"¡Tienen el mismo chip instalado! 📡",
-"¡Así se habla sin hablar!",
-"¡Qué sincronización! Hasta los relojes sienten envidia.",
-"¡Exacto! ¿Se pusieron de acuerdo en otra dimensión?"
-],
-[
-"¡Casi! La telepatía tenía un poquito de interferencia.",
-"¡A un pasito de la gloria!",
-"¡Eso fue puntería de campeón de feria! 🎯",
-"¡Por un pelito de reno! 🦌",
-"¡Casi se ganan el diploma de mentalistas!",
-"¡El GPS solo se equivocó en una cuadra!",
-"¡Se les escapó por una pestaña!",
-"¡Estaban a una empanada de acertar! 🥟",
-"¡El Wi-Fi cerebral tenía una rayita menos!",
-"¡Tocaron la puerta del número correcto!",
-"¡Una neurona más y nos coronamos!",
-"¡Casi, casi! La respuesta se les escondió detrás de la cortina.",
-"¡El universo les debía ese puntico!",
-"¡Por un centímetro de telepatía!",
-"¡Esa pista venía con descuento, les faltó el último peso!",
-"¡El número correcto estaba en el puesto de al lado!",
-"¡Casi les toca firmar autógrafos de mentalistas!",
-"¡Faltó soplarle un poquito al dado!",
-"¡Les faltó el último mordisco de la arepa!",
-"¡La intuición llegó puntual, pero se equivocó de puerta!",
-"¡El hada de las pistas les quedó debiendo!",
-"¡El VAR confirma: cerquita, cerquita! ⚽",
-"¡El cerebro hizo gol, pero pegó en el palo!",
-"¡La respuesta les respiraba en la nuca!",
-"¡Por una migajita de buñuelo!",
-"¡Ese fue un casi perfecto con todas las de la ley!",
-"¡Un poquito más y nos asustan con sus poderes!",
-"¡El radar dijo pip... pero faltó un pip!",
-"¡Casi se alinean los planetas!",
-"¡La respuesta estaba a un escalón!"
-],
-[
-"¡Cerquita! Faltaron dos cucharaditas de intuición.",
-"¡El radar funciona, pero necesita calibración!",
-"¡Ya casi les llega la señal! 📶",
-"¡A dos cuadras de la respuesta!",
-"¡La pista les hizo una pequeña gambeta! ⚽",
-"¡Buen intento! La bola de cristal está un poco empañada.",
-"¡Casi lo cocinan a punto!",
-"¡Les faltó un poquito de salsa en esa pista!",
-"¡El mapa estaba bien, pero se bajaron antes!",
-"¡El cerebro pidió dos segundos más de calentamiento!",
-"¡Dos neuronas tomaron el bus equivocado!",
-"¡Les faltó el último pedacito del rompecabezas!",
-"¡El GPS dijo: destino cerca, siga caminando!",
-"¡La intuición va bien, necesita una pequeña recarga!",
-"¡A dos cucharadas del postre ganador!",
-"¡Esa respuesta llegó con dos minutos de retraso!",
-"¡La pista estaba clara, el mapa tenía dos dobleces!",
-"¡Se les cruzaron las antenas de la telepatía!",
-"¡La familia se puso de acuerdo... casi!",
-"¡Les faltaron dos escalones para tocar la cima!",
-"¡Ni tan lejos ni tan mentalistas!",
-"¡Ese número se les escapó por la ventana!",
-"¡Casi le atinan al centro de la diana! 🎯",
-"¡Le apuntaron a la portería y rozaron el palo!",
-"¡La señal llegó, pero con un poquito de ruido!",
-"¡El buñuelo estaba rico, pero le faltó un minuto!",
-"¡El número correcto los saludó desde la otra acera!",
-"¡Van por buen camino, ajusten el timón!",
-"¡La intuición llegó en bicicleta, un poquito tarde!",
-"¡Dos pasitos más y la rompían!"
-],
-[
-"¡La brújula familiar necesita pilas! 🧭",
-"¡Pidieron la respuesta por Rappi y llegó a otra dirección!",
-"¡La pista iba en bus y ustedes en TransMilenio!",
-"¡Ese número tomó un desvío inesperado!",
-"¡Se nos perdió la conexión cerebral por el camino!",
-"¡Ni con Google Maps encontraron la salida!",
-"¡La pista dijo derecha y ustedes hicieron turismo!",
-"¡Eso fue un intento con mucha personalidad!",
-"¡La bola de cristal estaba en modo avión!",
-"¡Le pusieron mucha creatividad a esa desviación!"
-],
-[
-"¡La pista estaba en Bogotá y ustedes en Marte! 🚀",
-"¡Ustedes jugaron en otra dimensión!",
-"¡Ese número llegó en vuelo internacional y ustedes lo esperaban en la terminal de buses!",
-"¡Los alienígenas entendieron mejor la pista! 👽",
-"¡Con esa distancia toca pedir pasaporte!",
-"¡Eso no fue una adivinanza, fue una expedición!",
-"¡El GPS está recalculando desde ayer!",
-"¡Mandaron la respuesta por paloma mensajera y se perdió!",
-"¡Se fueron a la otra punta del planeta! 🌍",
-"¡La telepatía estaba en modo vacaciones!"
-]];
+  [
+    "¡Cierren el juego! Este equipo tiene acceso al código fuente del universo.",
+    "¡La DIAN ya les va a pedir que declaren esos poderes! 🔮",
+    "¡Ese equipo tiene Bluetooth instalado en el cerebro!",
+    "¡Ni la mamá cuando dice «yo sé dónde está» acierta tanto!",
+    "¡Alguien revise si tienen un grupo secreto de WhatsApp con el universo!",
+    "¡A este equipo no lo vuelven a invitar a jugar póquer!",
+    "¡Hogwarts llamó: tienen trabajo de profesores de telepatía!",
+    "¡El número confesó antes de que le hicieran la primera pregunta!",
+    "¡Se ganaron un doctorado en leer mentes, sin presentar tesis!",
+    "¡Tres segundos de silencio para ese nivel de brujería!"
+  ],
+  [
+    "¡El GPS dijo «ha llegado», pero tocaron en la casa del vecino!",
+    "¡Por una miga de buñuelo! ¡Se les quedó pegada al bigote!",
+    "¡Estaban a un paso del número, pero se les cerró el ascensor!",
+    "¡Se bajaron una estación antes y el número siguió en TransMilenio!",
+    "¡Les faltó el último grano de arroz del almuerzo!",
+    "¡Hasta el dado se mordió los labios de ver ese casi acierto!",
+    "¡Tiraron el anzuelo perfecto y pescaron al vecino del pez!",
+    "¡El VAR confirma: tenían una uña en fuera de lugar!",
+    "¡Pidieron una empanada y les llegó una arepita!",
+    "¡La respuesta tocó la puerta y ustedes gritaron: «¡No estamos!»",
+    "¡Un cambio de dedo y ya estaban firmando autógrafos!",
+    "¡Se les quedó el último puntico en la caja de la tienda!",
+    "¡El número correcto les pasó por el lado y ni saludó!",
+    "¡Se tomaron el tinto y dejaron el acierto en el pocillo!",
+    "¡El cerebro iba en 5G y se le acabaron los datos al final!",
+    "¡Le dieron a la piñata, pero el último dulce cayó un paso más allá!",
+    "¡La respuesta estaba a una chancla de distancia!",
+    "¡Estuvieron a un pelo de reno de ser mentalistas certificados!",
+    "¡El número se coló un puesto en la fila y los engañó!",
+    "¡La última neurona se fue a repartir natilla!",
+    "¡La respuesta estaba en el bolsillo de al lado!",
+    "¡Les faltó un puntico, seguro se lo descontó Nequi!",
+    "¡El cerebro hizo check-in, pero el número abordó en la fila de al lado!",
+    "¡Estaban a un suspiro de que les pidieran la lotería!",
+    "¡Por un milímetro! ¡Saquen la regla y vuelvan a medir!",
+    "¡Ese acierto estaba maduro, pero se cayó del árbol de al lado!",
+    "¡Les faltó el último puntico de salsa rosada!",
+    "¡La pista estaba al dente y la dejaron un segundo más!",
+    "¡La respuesta estaba en el mismo ascensor, pero salió otro piso!",
+    "¡Casi les toca pagar impuestos por adivinar tan bien!"
+  ],
+  [
+    "¡Dos neuronas salieron por buñuelos y no regresaron a tiempo!",
+    "¡La bola de cristal venía con dos píxeles muertos!",
+    "¡El GPS los dejó en Soacha y la fiesta era en Chapinero!",
+    "¡Pidieron domicilio y el repartidor está en la otra portería!",
+    "¡La respuesta estaba en el segundo piso y ustedes tocaron en el cuarto!",
+    "¡Siguieron la receta, pero les sobraron dos huevos!",
+    "¡Ese radar encontró a los primos, pero no al número!",
+    "¡La telepatía se quedó pagando el peaje!",
+    "¡La pista salió por la puerta principal y ustedes la buscaron por el balcón!",
+    "¡Encontraron el edificio, pero se equivocaron de ascensor!",
+    "¡La pista pedía un taxi y ustedes mandaron una carretilla!",
+    "¡La calculadora les dio el resultado y leyeron el ejercicio de arriba!",
+    "¡El chef probó la sopa: le faltaban dos pizcas de intuición!",
+    "¡La pista les pasó el balón y ustedes se lo devolvieron a la tribuna!",
+    "¡El mensaje llegó por WhatsApp, pero ustedes leyeron otro grupo!",
+    "¡El número los estaba esperando y llegaron con dos horas de trancón!",
+    "¡Se les cruzó el paseo de olla con la pista!",
+    "¡Se conectaron al Wi-Fi del vecino: por eso no llegaba la señal!",
+    "¡El universo les mandó un regalo y ustedes abrieron el del primo!",
+    "¡La intuición llegó en bicicleta, con las llantas bajitas!",
+    "¡La pista estaba en HD y ustedes viendo en 144p!",
+    "¡Compraron el mapa en oferta: le faltaban dos calles!",
+    "¡El número les mandó ubicación y abrieron la del año pasado!",
+    "¡El universo mandó dos señales y ustedes las dejaron en visto!",
+    "¡No encontraron el número, pero al menos encontraron parqueadero!",
+    "¡Les faltó pedir el enlace correcto de la reunión!",
+    "¡La respuesta venía en expreso y ustedes compraron pasaje con dos escalas!",
+    "¡Dos punticos se fueron de vacaciones a Melgar!",
+    "¡Casi sacan la bandeja paisa completa, pero faltaron el chicharrón y el huevo!",
+    "¡La telepatía se puso los zapatos al revés y caminó dos pasos de más!"
+  ],
+  [
+    "¡Pidieron la respuesta por Rappi y la dejaron en otro edificio!",
+    "¡La pista iba en avión y ustedes la buscaron en la terminal de buses!",
+    "¡El número tomó un desvío y ustedes se quedaron comprando mango!",
+    "¡El Wi-Fi cerebral estaba conectado al televisor de la abuela!",
+    "¡Google Maps ya les está ofreciendo rutas turísticas!",
+    "¡La pista dijo derecha y ustedes aprovecharon para conocer el pueblo!",
+    "¡Esa bola de cristal estaba en modo avión!",
+    "¡Mandaron la intuición por correo y se devolvió al remitente!",
+    "¡Le pusieron tanta imaginación que ya salió una telenovela!",
+    "¡El número les dejó la puerta abierta y entraron por la chimenea!",
+    "¡La pista era una arepa y terminaron pidiendo sushi!",
+    "¡La respuesta estaba en el menú, pero ustedes pidieron la cuenta!",
+    "¡La neurona del sentido de orientación se fue a vacaciones!",
+    "¡Le apuntaron a la piñata y terminaron estrenando escoba!",
+    "¡El número les mandó un audio de dos segundos y lo interpretaron como un podcast!"
+  ],
+  [
+    "¡La pista estaba en Bogotá y ustedes en Marte! 🚀",
+    "¡Con esa distancia no toca sumar puntos, toca sumar millas!",
+    "¡Hasta la NASA está intentando localizar esa respuesta!",
+    "¡El número estaba en la sala y ustedes lo buscaron en el Triángulo de las Bermudas!",
+    "¡Esa respuesta no llegó tarde: llegó en otro huso horario!",
+    "¡La brújula renunció y pidió traslado a otro equipo!",
+    "¡El GPS dice: «Recalculando... desde ayer»!",
+    "¡Mandaron la respuesta por paloma mensajera y terminó en una finca de Boyacá!",
+    "¡Los alienígenas recibieron la pista antes que ustedes! 👽",
+    "¡Les faltó un pasaporte, una visa y tres conexiones!",
+    "¡La pista era una empanada y ustedes abrieron un restaurante en Japón!",
+    "¡¡Houston, tenemos un problema con la telepatía!!",
+    "¡Ni el niño Dios sabía adónde iba esa respuesta!",
+    "¡Eso no fue una adivinanza: fue una misión de exploración interplanetaria!",
+    "¡La pista salió de Bogotá y esa respuesta ya está pidiendo permiso de aterrizaje en la Luna!"
+  ]
+];
 const reactionUsed=reactionGroups.map(()=>new Set());
 function pickReaction(distance){const group=distance===0?0:distance===1?1:distance===2?2:distance<=5?3:4;const used=reactionUsed[group],list=reactionGroups[group];let available=list.filter((_,i)=>!used.has(i));if(!available.length){used.clear();available=list.slice()}if(available.length>1)available=available.filter(x=>x!==roundMessage);const result=available[random(available.length)];used.add(list.indexOf(result));return result}
 
@@ -413,7 +424,7 @@ const projectionMarkup=`<!doctype html><html lang="es"><head><meta charset="utf-
 :root{--ink:#fffaf0;--muted:#d2e3dd;--cream:#fff7e3;--dark:#17362f;--gold:#ffd47b;--pink:#ffb0a1;--mint:#a1e7be}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 5% 5%,#24564e,transparent 50%),radial-gradient(ellipse at 100% 100%,#50312f,transparent 55%),#0d2826;color:var(--ink);font-family:Inter,system-ui,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}[hidden]{display:none!important}
 .p-shell{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:clamp(12px,1.8vh,28px);padding:clamp(12px,2vh,34px) clamp(15px,2.4vw,60px)}
 .p-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(16px,1.8vw,35px);font-weight:850}.p-top small{font-size:.65em;color:var(--muted);font-weight:700}.p-full{background:#ffffff12;color:var(--ink);border:1px solid #ffffff50;border-radius:11px;padding:8px 13px;font-size:clamp(13px,1vw,21px)}:fullscreen .p-full{display:none}.p-display-actions{display:flex;gap:8px;align-items:center}.p-board.no-clock{grid-template-columns:1fr 1fr}.p-full:focus-visible{outline:3px solid var(--gold)}
-.p-board{display:grid;grid-template-columns:1fr minmax(170px,.55fr) 1fr;gap:clamp(10px,1.4vw,24px);align-items:stretch}.p-team{background:linear-gradient(110deg,#183f58,#1c5068);border:2px solid #80c7ed64;border-radius:20px;padding:clamp(10px,1.55vh,24px) clamp(15px,1.7vw,38px);display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0}.p-team:nth-of-type(3){background:linear-gradient(110deg,#663044,#7b3e48);border-color:#ffabb772}.p-team.active{border-color:var(--gold);box-shadow:0 0 0 3px #ffd47b28}.p-team-name{font-size:clamp(22px,min(2.8vw,4vh),59px);font-weight:900;line-height:1.05;overflow-wrap:anywhere}.p-team-sub{font-size:clamp(13px,1.2vw,26px);font-weight:800;color:var(--muted);margin-top:7px}.p-team-score{font-size:clamp(45px,min(5.6vw,8vh),116px);line-height:1;font-weight:950;font-variant-numeric:tabular-nums;color:#fff5ce}.p-team-score.negative{color:var(--pink)}.p-timer{display:flex;flex-direction:column;justify-content:center;text-align:center;color:var(--muted);border:1px solid #ffffff25;border-radius:20px;background:#102f2c;padding:8px 10px}.p-timer strong{font-size:clamp(35px,min(4.3vw,6.7vh),85px);color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}.p-timer strong.urgent{color:#ffb0a1}.p-timer strong.expired{font-size:clamp(25px,min(3vw,5vh),60px);animation:flash .45s ease-in-out 6 alternate}.p-timer span{font-size:clamp(13px,1.2vw,24px);font-weight:750}.p-question{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;min-width:0;background:radial-gradient(circle at 95% 0,#f8e4b9,transparent 42%),var(--cream);color:var(--dark);border-radius:28px;padding:clamp(19px,2.5vh,50px) clamp(19px,3vw,70px);box-shadow:0 6px 0 #c5b387,0 15px 40px #0004}.p-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 0 16px}.p-emoji{font-size:clamp(55px,min(6.5vw,9vh),142px);line-height:1.15}.p-prompt{font-size:clamp(43px,min(6.2vw,9.7vh),144px);line-height:1.03;font-weight:950;letter-spacing:-.055em;margin:10px 0;max-width:100%;text-wrap:balance;overflow-wrap:break-word}.p-prompt.long{font-size:clamp(40px,min(5.65vw,8.7vh),130px)}.p-status{font-size:clamp(17px,min(1.65vw,2.55vh),32px);color:#465e53;font-weight:700;text-wrap:balance;margin:0}.p-endpoints{display:flex;justify-content:space-between;gap:20px;margin:5px 0 12px}.p-endpoint{display:flex;flex-direction:column;font-size:clamp(24px,min(2.65vw,4.3vh),59px);font-weight:850;max-width:48%;line-height:1.1}.p-endpoint:last-child{text-align:right}.p-endpoint b{font-size:clamp(41px,min(4vw,6.1vh),92px);color:#a93631;line-height:1.05}.p-endpoint:last-child b{color:#16654a}.p-scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:clamp(4px,.6vw,13px)}.p-tick{background:var(--c);height:clamp(45px,7vh,122px);display:grid;place-items:center;color:#17352d;font-size:clamp(20px,min(3vw,4.8vh),67px);font-weight:900;border-radius:10px;box-shadow:0 3px 0 #0003}.p-tick.selected{background:#5b369f;color:white;outline:3px solid #4c2788;outline-offset:2px}.p-tick.answer{background:#08704c;color:white;outline:3px solid #0e6145;outline-offset:2px}.p-tick.selected.answer{outline-color:#5b369f;box-shadow:0 0 0 2px #fff7e3,0 0 0 6px #08704c}.p-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(14px,1.8vh,27px)}.p-answer{display:flex;justify-content:center;align-items:center;gap:clamp(8px,1.4vw,22px);border:2px solid;border-radius:15px;padding:clamp(7px,1vh,19px);font-size:clamp(15px,min(1.8vw,2.85vh),39px);font-weight:850;line-height:1.1;min-width:0}.p-answer b{font-size:clamp(36px,min(4.65vw,7vh),100px);line-height:1;font-variant-numeric:tabular-nums}.p-answer.chosen{background:#e8defa;color:#4b277e;border-color:#6c45a9}.p-answer.correct{background:#d2f2df;color:#0b5940;border-color:#147355}.p-answer.delta{background:#d2f2df;color:#0b5940;border-color:#147355}.p-answer.delta.loss{background:#ffe0d5;color:#8a2626;border-color:#b84c4c}.p-reaction{text-align:center;color:#17362f;font-weight:900;font-size:clamp(20px,min(2.5vw,3.6vh),47px);margin:clamp(10px,1.4vh,24px) 0 0;line-height:1.18;text-wrap:balance}.p-distance{text-align:center;color:#465e53;font-weight:750;font-size:clamp(14px,1.3vw,28px);margin:8px 0 0}.p-footer{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:clamp(13px,1.1vw,22px);font-weight:700}.p-stale{background:#ffffff15;color:var(--ink);padding:12px;border-radius:12px;text-align:center;font-weight:800}
+.p-board{display:grid;grid-template-columns:1fr minmax(170px,.55fr) 1fr;gap:clamp(10px,1.4vw,24px);align-items:stretch}.p-team{background:linear-gradient(110deg,#183f58,#1c5068);border:2px solid #80c7ed64;border-radius:20px;padding:clamp(10px,1.55vh,24px) clamp(15px,1.7vw,38px);display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0}.p-team:nth-of-type(3){background:linear-gradient(110deg,#663044,#7b3e48);border-color:#ffabb772}.p-team.active{border-color:var(--gold);box-shadow:0 0 0 3px #ffd47b28}.p-team-name{font-size:clamp(22px,min(2.8vw,4vh),59px);font-weight:900;line-height:1.05;overflow-wrap:anywhere}.p-team-sub{font-size:clamp(13px,1.2vw,26px);font-weight:800;color:var(--muted);margin-top:7px}.p-team-score{font-size:clamp(45px,min(5.6vw,8vh),116px);line-height:1;font-weight:950;font-variant-numeric:tabular-nums;color:#fff5ce}.p-team-score.negative{color:var(--pink)}.p-timer{display:flex;flex-direction:column;justify-content:center;text-align:center;color:var(--muted);border:1px solid #ffffff25;border-radius:20px;background:#102f2c;padding:8px 10px}.p-timer strong{font-size:clamp(35px,min(4.3vw,6.7vh),85px);color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}.p-timer strong.urgent{color:#ffb0a1}.p-timer strong.expired{font-size:clamp(25px,min(3vw,5vh),60px);animation:flash .45s ease-in-out 6 alternate}.p-timer span{font-size:clamp(13px,1.2vw,24px);font-weight:750}.p-question{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;min-width:0;background:radial-gradient(circle at 95% 0,#f8e4b9,transparent 42%),var(--cream);color:var(--dark);border-radius:28px;padding:clamp(19px,2.5vh,50px) clamp(19px,3vw,70px);box-shadow:0 6px 0 #c5b387,0 15px 40px #0004}.p-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 0 16px}.p-emoji{font-size:clamp(55px,min(6.5vw,9vh),142px);line-height:1.15}.p-prompt{font-size:clamp(43px,min(6.2vw,9.7vh),144px);line-height:1.03;font-weight:950;letter-spacing:-.055em;margin:10px 0;max-width:100%;text-wrap:balance;overflow-wrap:break-word}.p-prompt.long{font-size:clamp(40px,min(5.65vw,8.7vh),130px)}.p-status{font-size:clamp(17px,min(1.65vw,2.55vh),32px);color:#465e53;font-weight:700;text-wrap:balance;margin:0}.p-endpoints{display:flex;justify-content:space-between;gap:20px;margin:5px 0 12px}.p-endpoint{display:flex;flex-direction:column;font-size:clamp(24px,min(2.65vw,4.3vh),59px);font-weight:850;max-width:48%;line-height:1.1}.p-endpoint:last-child{text-align:right}.p-endpoint b{font-size:clamp(41px,min(4vw,6.1vh),92px);color:#a93631;line-height:1.05}.p-endpoint:last-child b{color:#16654a}.p-scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:clamp(4px,.6vw,13px)}.p-tick{background:var(--c);height:clamp(45px,7vh,122px);display:grid;place-items:center;color:#17352d;font-size:clamp(20px,min(3vw,4.8vh),67px);font-weight:900;border-radius:10px;box-shadow:0 3px 0 #0003}.p-tick.selected{background:#5b369f;color:white;outline:3px solid #4c2788;outline-offset:2px}.p-tick.answer{background:#08704c;color:white;outline:3px solid #0e6145;outline-offset:2px}.p-tick.selected.answer{outline-color:#5b369f;box-shadow:0 0 0 2px #fff7e3,0 0 0 6px #08704c}.p-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(14px,1.8vh,27px)}.p-answer{display:flex;justify-content:center;align-items:center;gap:clamp(8px,1.4vw,22px);border:2px solid;border-radius:15px;padding:clamp(7px,1vh,19px);font-size:clamp(15px,min(1.8vw,2.85vh),39px);font-weight:850;line-height:1.1;min-width:0}.p-answer b{font-size:clamp(36px,min(4.65vw,7vh),100px);line-height:1;font-variant-numeric:tabular-nums}.p-answer.chosen{background:#e8defa;color:#4b277e;border-color:#6c45a9}.p-answer.correct{background:#d2f2df;color:#0b5940;border-color:#147355}.p-answer.delta{background:#d2f2df;color:#0b5940;border-color:#147355}.p-answer.delta.loss{background:#ffe0d5;color:#8a2626;border-color:#b84c4c}.p-reaction{text-align:center;color:#183c31;background:#f9df9f;border:2px solid #d0a757;border-radius:16px;font-weight:950;font-size:clamp(22px,min(2.8vw,3.9vh),54px);margin:clamp(10px,1.4vh,24px) 0 0;padding:clamp(8px,1.25vh,16px) 14px;line-height:1.14;text-wrap:balance}.p-reaction.loss{background:#ffd9c6;color:#812c26;border-color:#db8873}.p-distance{text-align:center;color:#465e53;font-weight:750;font-size:clamp(14px,1.3vw,28px);margin:8px 0 0}.p-footer{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:clamp(13px,1.1vw,22px);font-weight:700}.p-stale{background:#ffffff15;color:var(--ink);padding:12px;border-radius:12px;text-align:center;font-weight:800}
 @keyframes flash{from{color:#ffb0a1}to{color:#fff5ce}}
 @media(max-width:750px){.p-shell{padding:10px;gap:10px}.p-board{grid-template-columns:1fr 1fr;gap:8px}.p-timer{grid-column:1/-1;order:3;flex-direction:row;gap:12px;align-items:center}.p-team{padding:10px;gap:6px;border-radius:13px}.p-team-name{font-size:20px}.p-team-score{font-size:38px}.p-question{padding:15px;border-radius:20px}.p-prompt,.p-prompt.long{font-size:38px}.p-endpoint{font-size:22px}.p-endpoint b{font-size:38px}.p-tick{font-size:18px;height:47px;border-radius:6px}.p-answers{gap:6px}.p-answer{flex-direction:column;text-align:center;gap:3px;font-size:13px}.p-answer b{font-size:35px}.p-reaction{font-size:21px}.p-top{font-size:16px}.p-top small{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -432,7 +443,7 @@ function projectionButton(){const connected=!!projectionDocument();$("projection
 function openProjection(){const existing=projectionDocument();if(existing){projectionWindow.focus();return}const w=window.open("","_blank","popup,width=1280,height=800,resizable=yes");if(!w){alert("Permite las ventanas emergentes para abrir la proyección.");return}try{projectionWindow=w;const d=w.document;d.open();d.write(projectionMarkup);d.close();const scale=d.getElementById("pScale");for(let i=0;i<11;i++){const t=d.createElement("div");t.id="pTick"+i;t.className="p-tick";t.textContent=i;t.style.setProperty("--c",colors[i]);scale.append(t)}d.getElementById("pClockToggle").onclick=()=>{const clock=d.getElementById("pClock"),hide=!clock.hidden;clock.hidden=hide;d.getElementById("pBoard").classList.toggle("no-clock",hide);const b=d.getElementById("pClockToggle");b.textContent=hide?"⏱ Mostrar reloj":"⏱ Ocultar reloj";b.setAttribute("aria-pressed",String(!hide))};d.getElementById("pFull").onclick=async()=>{try{if(d.fullscreenElement)await d.exitFullscreen();else if(d.documentElement.requestFullscreen)await d.documentElement.requestFullscreen()}catch(e){w.alert("Usa F11 con la ventana de proyección activa.")}};w.addEventListener("beforeunload",()=>{if(projectionWindow===w){projectionWindow=null;projectionButton()}});projectionButton();syncProjection();w.focus()}catch(e){projectionWindow=null;w.close();projectionButton();alert("No se pudo abrir la proyección. Usa el botón para abrirla de nuevo.")}}
 $("projectionBtn").onclick=openProjection;
 function syncProjectionTimer(){const d=projectionDocument();if(!d)return;const t=d.getElementById("pTimer");t.textContent=seconds===0?"¡Tiempo!":String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");t.classList.toggle("urgent",seconds<=10);t.classList.toggle("expired",seconds===0);d.getElementById("pTimerState").textContent=seconds===0?"Tiempo agotado":timerId!==null?"Cuenta atrás":"Tiempo de ronda"}
-function syncProjection(){const d=projectionDocument();if(!d){projectionButton();return}if(!card)return;const put=(id,value)=>{d.getElementById(id).textContent=value};const show=(id,visible)=>{d.getElementById(id).hidden=!visible};const revealed=phase==="revealed",hasGuess=guess!==null;for(let i=0;i<2;i++){const t=teams[i];put("pName"+i,t.name);put("pScore"+i,t.score);put("pInfo"+i,i===activeTeam?(revealed?"Ronda terminada":"● En juego"):"En espera");d.getElementById("pTeam"+i).classList.toggle("active",i===activeTeam);d.getElementById("pScore"+i).classList.toggle("negative",t.score<0)}put("pEmoji",card.emoji);put("pPrompt",card.prompt);d.getElementById("pPrompt").classList.toggle("long",card.prompt.length>42);put("pLow",card.low);put("pHigh",card.high);put("pStatus",revealed?"Resultado de "+teams[activeTeam].name:phase==="playing"?teams[activeTeam].name+": adivinen el número.":"Turno de "+teams[activeTeam].name+" · Esperando la pista");for(let i=0;i<=10;i++){const t=d.getElementById("pTick"+i);t.classList.toggle("selected",hasGuess&&guess===i);t.classList.toggle("answer",revealed&&secret===i)}show("pAnswers",hasGuess);put("pGuess",hasGuess?guess:"—");show("pCorrectCard",revealed);show("pDeltaCard",revealed);put("pCorrect",revealed?secret:"—");const delta=revealed?roundPoints(Math.abs(guess-secret)):null;put("pDelta",revealed?signed(delta):"—");d.getElementById("pDeltaCard").classList.toggle("loss",revealed&&delta<0);show("pReaction",revealed&&!!roundMessage);put("pReaction",revealed?roundMessage:"");show("pDistance",revealed);put("pDistance",revealed?"Distancia: "+Math.abs(guess-secret)+" · Total "+teams[activeTeam].name+": "+teams[activeTeam].score+" pts":"");put("pRound","RONDA "+String(round).padStart(2,"0"));put("pDeck",used.size+" / "+bank.length+" preguntas vistas");syncProjectionTimer()}
+function syncProjection(){const d=projectionDocument();if(!d){projectionButton();return}if(!card)return;const put=(id,value)=>{d.getElementById(id).textContent=value};const show=(id,visible)=>{d.getElementById(id).hidden=!visible};const revealed=phase==="revealed",hasGuess=guess!==null;for(let i=0;i<2;i++){const t=teams[i];put("pName"+i,t.name);put("pScore"+i,t.score);put("pInfo"+i,i===activeTeam?(revealed?"Ronda terminada":"● En juego"):"En espera");d.getElementById("pTeam"+i).classList.toggle("active",i===activeTeam);d.getElementById("pScore"+i).classList.toggle("negative",t.score<0)}put("pEmoji",card.emoji);put("pPrompt",card.prompt);d.getElementById("pPrompt").classList.toggle("long",card.prompt.length>42);put("pLow",card.low);put("pHigh",card.high);put("pStatus",revealed?"Resultado de "+teams[activeTeam].name:phase==="playing"?teams[activeTeam].name+": adivinen el número.":"Turno de "+teams[activeTeam].name+" · Esperando la pista");for(let i=0;i<=10;i++){const t=d.getElementById("pTick"+i);t.classList.toggle("selected",hasGuess&&guess===i);t.classList.toggle("answer",revealed&&secret===i)}show("pAnswers",hasGuess);put("pGuess",hasGuess?guess:"—");show("pCorrectCard",revealed);show("pDeltaCard",revealed);put("pCorrect",revealed?secret:"—");const delta=revealed?roundPoints(Math.abs(guess-secret)):null;put("pDelta",revealed?signed(delta):"—");d.getElementById("pDeltaCard").classList.toggle("loss",revealed&&delta<0);show("pReaction",revealed&&!!roundMessage);put("pReaction",revealed?roundMessage:"");d.getElementById("pReaction").classList.toggle("loss",revealed&&delta<0);show("pDistance",revealed);put("pDistance",revealed?"Distancia: "+Math.abs(guess-secret)+" · Total "+teams[activeTeam].name+": "+teams[activeTeam].score+" pts":"");put("pRound","RONDA "+String(round).padStart(2,"0"));put("pDeck",used.size+" / "+bank.length+" preguntas vistas");syncProjectionTimer()}
 
 function advance(){activeTeam=1-activeTeam;newCard()}
 function updateProgress(){let count=bank.filter(q=>used.has(q.id)).length;$("progressText").textContent=count+" / "+bank.length+" retos vistos";$("progressBar").style.width=(100*count/bank.length)+"%"}
