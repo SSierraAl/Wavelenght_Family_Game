@@ -8,6 +8,16 @@ Juego de pistas y escalas para dos equipos, con un mazo general de 100 preguntas
 2. Abre `index.html` con Chrome, Edge o Firefox.
 3. Pulsa «Pantalla completa» si juegas en un televisor. La interfaz se adapta al ancho y la altura de la pantalla; en pantallas pequeñas puede desplazarse verticalmente para evitar ocultar contenido.
 
+## Jugar con dos pantallas
+
+1. Conecta el televisor o proyector al PC y, en Windows, pulsa `Win + P` → **Extender** (no Duplicar).
+2. Abre `index.html` en el PC. Pulsa **📺 Proyección** arriba para abrir una ventana independiente y arrástrala a la pantalla grande.
+3. Usa el botón de pantalla completa de la proyección (o F11 con esa ventana activa).
+4. Mantén la ventana original en el PC. Ahí se sortea el número privado, se usa Espacio para ocultarlo, se controla el tiempo y se registra la respuesta.
+5. La ventana proyectada se sincroniza automáticamente con la pregunta, la escala, el reloj, el marcador y los resultados. Puedes ocultar el reloj público desde el botón «Ocultar reloj» antes de entrar a pantalla completa, sin afectar el temporizador del control. No recibe ni muestra el número secreto hasta revelar la respuesta. El sonido se reproduce solo desde el control para evitar duplicarlo.
+
+No abras una segunda copia de `index.html` manualmente: esa copia sería una partida independiente. Usa siempre la ventana que abre el botón Proyección. Si el navegador bloquea la ventana emergente, autorízala y vuelve a pulsar el botón. Ambas ventanas funcionan en el mismo navegador sin conexión.
+
 ## Reglas
 
 - Escribe los nombres de los equipos directamente en el marcador.
@@ -33,7 +43,7 @@ Juego de pistas y escalas para dos equipos, con un mazo general de 100 preguntas
 | 9 | −7 |
 | 10 | −8 |
 
-Al revelar, el panel muestra en grande los puntos ganados o perdidos de esa ronda y el total actualizado del equipo. El marcador también identifica el cambio con una etiqueta de color. Los puntos se registran una sola vez y se conservan hasta empezar la próxima ronda. El sistema nuevo se aplica a las rondas nuevas; los resultados registrados anteriormente no se recalculan.
+Al revelar, el panel muestra en grande los puntos ganados o perdidos de esa ronda y el total actualizado del equipo. El marcador también identifica el cambio con una etiqueta de color. Aparece también una de 90 frases divertidas, repartidas en cinco niveles de distancia, incluidas 30 para distancia 1 y 30 para distancia 2. No se repiten dentro de un nivel hasta agotar sus frases. La misma frase se muestra en control y proyección. Los puntos se registran una sola vez y se conservan hasta empezar la próxima ronda. El sistema nuevo se aplica a las rondas nuevas; los resultados registrados anteriormente no se recalculan.
 
 El historial registra las rondas, el equipo, el número secreto, la respuesta y los puntos. Permite ajustes manuales de +1 o −1 y deshacer el último registro. El marcador y el historial se guardan localmente cuando el navegador lo permite. Al recargar, se prepara una pregunta nueva; no se mantiene el número secreto de una ronda en curso.
 
