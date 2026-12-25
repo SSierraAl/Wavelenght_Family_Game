@@ -278,125 +278,126 @@ const groups=[
 const bank=groups.flatMap(([cat,icon,rows])=>rows.map(([prompt,low,high,emoji],i)=>({id:cat+"-"+i,cat,icon,prompt,low,high,emoji})));
 const $=id=>document.getElementById(id);
 const colors=["#f1b2a2","#f3bda7","#f5c8ab","#f4d4b1","#f4dfba","#f1e7bf","#e8e9c6","#dce8c8","#cce6c9","#bce2c8","#ace0c4"];
-let used=new Set(),card,secret=null,guess=null,phase="ready",round=1,activeTeam=0,teams=[{name:"Equipo 1",score:0},{name:"Equipo 2",score:0}],history=[],duration=60,seconds=60,timerId=null,drawId=null,soundEnabled=true,roundMessage="",projectionWindow=null;
+let used=new Set(),card,secret=null,guess=null,phase="ready",round=1,activeTeam=0,teams=[{name:"Equipo 1",score:0},{name:"Equipo 2",score:0}],history=[],duration=60,seconds=60,timerId=null,drawId=null,soundEnabled=true,roundMessage="",projectionWindow=null,projectionClockVisible=true;
 // Uniform integer in [0,n): reject the excess uint32 values before modulo.
 const random=n=>{if(!Number.isInteger(n)||n<1||n>4294967296)throw new RangeError("Invalid random range");if(globalThis.crypto&&typeof globalThis.crypto.getRandomValues==="function"){const values=new Uint32Array(1),limit=4294967296-(4294967296%n);do{globalThis.crypto.getRandomValues(values)}while(values[0]>=limit);return values[0]%n}return Math.floor(Math.random()*n)};
 const signed=n=>n>0?"+"+n:String(n);
 const roundPoints=distance=>distance<=2?5-2*distance:2-distance;
 const reactionGroups=[
   [
-    "¡Cierren el juego! Este equipo tiene acceso al código fuente del universo.",
-    "¡La DIAN ya les va a pedir que declaren esos poderes! 🔮",
-    "¡Ese equipo tiene Bluetooth instalado en el cerebro!",
-    "¡Ni la mamá cuando dice «yo sé dónde está» acierta tanto!",
-    "¡Alguien revise si tienen un grupo secreto de WhatsApp con el universo!",
-    "¡A este equipo no lo vuelven a invitar a jugar póquer!",
-    "¡Hogwarts llamó: tienen trabajo de profesores de telepatía!",
-    "¡El número confesó antes de que le hicieran la primera pregunta!",
-    "¡Se ganaron un doctorado en leer mentes, sin presentar tesis!",
-    "¡Tres segundos de silencio para ese nivel de brujería!"
+    "¡{s} clavado! Alguien revise si tienen acceso remoto al cerebro de quien dio la pista.",
+    "¡Dijeron {g} y era {s}! ¿El número venía con subtítulos?",
+    "¡{s} exacto! Ya pueden cobrar consulta de lectura de mente.",
+    "¡Cero de distancia! Ese equipo acaba de desbloquear la telepatía familiar.",
+    "¡{s} exacto! Hasta el GPS les pidió que le enseñaran un truco.",
+    "¡Cinco puntos de una! A este equipo no lo inviten a jugar póquer.",
+    "¡{s}! ¡Así de conectados ni los del grupo de WhatsApp!",
+    "¡Respuesta perfecta! El {s} ni tuvo tiempo de esconderse.",
+    "¡{s} de inmediato! La próxima vez les toca adivinar el número de la lotería.",
+    "¡{s} exacto! El árbitro revisó el VAR y ni una décima de diferencia."
   ],
   [
-    "¡El GPS dijo «ha llegado», pero tocaron en la casa del vecino!",
-    "¡Por una miga de buñuelo! ¡Se les quedó pegada al bigote!",
-    "¡Estaban a un paso del número, pero se les cerró el ascensor!",
-    "¡Se bajaron una estación antes y el número siguió en TransMilenio!",
-    "¡Les faltó el último grano de arroz del almuerzo!",
-    "¡Hasta el dado se mordió los labios de ver ese casi acierto!",
-    "¡Tiraron el anzuelo perfecto y pescaron al vecino del pez!",
-    "¡El VAR confirma: tenían una uña en fuera de lugar!",
-    "¡Pidieron una empanada y les llegó una arepita!",
-    "¡La respuesta tocó la puerta y ustedes gritaron: «¡No estamos!»",
-    "¡Un cambio de dedo y ya estaban firmando autógrafos!",
-    "¡Se les quedó el último puntico en la caja de la tienda!",
-    "¡El número correcto les pasó por el lado y ni saludó!",
-    "¡Se tomaron el tinto y dejaron el acierto en el pocillo!",
-    "¡El cerebro iba en 5G y se le acabaron los datos al final!",
-    "¡Le dieron a la piñata, pero el último dulce cayó un paso más allá!",
-    "¡La respuesta estaba a una chancla de distancia!",
-    "¡Estuvieron a un pelo de reno de ser mentalistas certificados!",
-    "¡El número se coló un puesto en la fila y los engañó!",
-    "¡La última neurona se fue a repartir natilla!",
-    "¡La respuesta estaba en el bolsillo de al lado!",
-    "¡Les faltó un puntico, seguro se lo descontó Nequi!",
-    "¡El cerebro hizo check-in, pero el número abordó en la fila de al lado!",
-    "¡Estaban a un suspiro de que les pidieran la lotería!",
-    "¡Por un milímetro! ¡Saquen la regla y vuelvan a medir!",
-    "¡Ese acierto estaba maduro, pero se cayó del árbol de al lado!",
-    "¡Les faltó el último puntico de salsa rosada!",
-    "¡La pista estaba al dente y la dejaron un segundo más!",
-    "¡La respuesta estaba en el mismo ascensor, pero salió otro piso!",
-    "¡Casi les toca pagar impuestos por adivinar tan bien!"
+    "Era {s}, dijeron {g}. ¡El número correcto estaba sentado en la silla de al lado!",
+    "¡A un puntico del {s}! El GPS dijo «ha llegado», pero era el apartamento vecino.",
+    "¡{g}! El {s} les pasó por al lado y ni alcanzó a saludarlos.",
+    "¡A un punto! Casi les toca sacar la tarjeta profesional de mentalistas.",
+    "¡{g} en vez de {s}! El VAR confirma: fuera de lugar por una uña.",
+    "¡Tan cerca del {s} que lo podían alcanzar con una chancla!",
+    "¡Un puntico! Se les quedó el último escalón en el ascensor.",
+    "¡{g}! ¡El {s} estaba a un suspiro de distancia!",
+    "¡A un solo punto! Pidieron un acierto exacto y llegó con un ingrediente menos.",
+    "¡{s} era! Esos tres puntos casi vienen con los otros dos de propina.",
+    "¡La pista les dejó a un punto! El resto se lo cobró la comisión de Nequi.",
+    "¡{g}, {g}, {g}! El {s} estaba gritándoles desde el puesto de al lado.",
+    "¡A uno! La última neurona se fue a buscar un buñuelo y no avisó.",
+    "¡{g} por {s}! Ese número se les coló un puesto en la fila.",
+    "¡Un punto de distancia! Pueden reclamar garantía por el radar cerebral.",
+    "¡{g} cuando era {s}! Casi nos convencen de que leen la mente.",
+    "¡Les faltó un cambio de dedo para el {s}! Qué dolor de cinco puntos.",
+    "¡A un puntico! Podemos ver el {s} desde aquí, salúdenlo.",
+    "¡{g}! El {s} estaba tan cerca que hasta lo pisaron.",
+    "¡Casi! Un punto de distancia y ya quieren volver a tirar el dado.",
+    "¡{s} les quedó de vecino! Literalmente estaban tocando el timbre de al lado.",
+    "¡A uno! La conexión mental falló en el último centímetro.",
+    "¡{g} y era {s}! Ese casi acierto merece una arepa con un huequito.",
+    "¡A uno! La respuesta estaba en el bolsillo de al lado.",
+    "¡{s} estaba ahí mismo! Una neurona más y se ganan los cinco.",
+    "¡{g}! El {s} se fue una estación más allá de su parada.",
+    "¡Casi, casi! Con un puntico más de puntería hasta la abuela grita gol.",
+    "¡{g} por {s}! Ni para ir a la tienda se pierden estando tan cerca.",
+    "¡A un punto del premio gordo! Se llevaron el premio de consolación: +3.",
+    "¡El {s} se les escapó por una uña! Eso sí da más rabia que equivocarse por diez."
   ],
   [
-    "¡Dos neuronas salieron por buñuelos y no regresaron a tiempo!",
-    "¡La bola de cristal venía con dos píxeles muertos!",
-    "¡El GPS los dejó en Soacha y la fiesta era en Chapinero!",
-    "¡Pidieron domicilio y el repartidor está en la otra portería!",
-    "¡La respuesta estaba en el segundo piso y ustedes tocaron en el cuarto!",
-    "¡Siguieron la receta, pero les sobraron dos huevos!",
-    "¡Ese radar encontró a los primos, pero no al número!",
-    "¡La telepatía se quedó pagando el peaje!",
-    "¡La pista salió por la puerta principal y ustedes la buscaron por el balcón!",
-    "¡Encontraron el edificio, pero se equivocaron de ascensor!",
-    "¡La pista pedía un taxi y ustedes mandaron una carretilla!",
-    "¡La calculadora les dio el resultado y leyeron el ejercicio de arriba!",
-    "¡El chef probó la sopa: le faltaban dos pizcas de intuición!",
-    "¡La pista les pasó el balón y ustedes se lo devolvieron a la tribuna!",
-    "¡El mensaje llegó por WhatsApp, pero ustedes leyeron otro grupo!",
-    "¡El número los estaba esperando y llegaron con dos horas de trancón!",
-    "¡Se les cruzó el paseo de olla con la pista!",
-    "¡Se conectaron al Wi-Fi del vecino: por eso no llegaba la señal!",
-    "¡El universo les mandó un regalo y ustedes abrieron el del primo!",
-    "¡La intuición llegó en bicicleta, con las llantas bajitas!",
-    "¡La pista estaba en HD y ustedes viendo en 144p!",
-    "¡Compraron el mapa en oferta: le faltaban dos calles!",
-    "¡El número les mandó ubicación y abrieron la del año pasado!",
-    "¡El universo mandó dos señales y ustedes las dejaron en visto!",
-    "¡No encontraron el número, pero al menos encontraron parqueadero!",
-    "¡Les faltó pedir el enlace correcto de la reunión!",
-    "¡La respuesta venía en expreso y ustedes compraron pasaje con dos escalas!",
-    "¡Dos punticos se fueron de vacaciones a Melgar!",
-    "¡Casi sacan la bandeja paisa completa, pero faltaron el chicharrón y el huevo!",
-    "¡La telepatía se puso los zapatos al revés y caminó dos pasos de más!"
+    "Era {s}, eligieron {g}. ¡La pista llegó, pero el cerebro la abrió en otro chat!",
+    "¡A dos puntos! Dos neuronas salieron por buñuelos y no regresaron a tiempo.",
+    "¡{g} cuando era {s}! El GPS marcaba el edificio correcto, pero otro piso.",
+    "¡Dos puntos de distancia! La bola de cristal venía con dos rayones.",
+    "¡{g}! El {s} estaba a dos cuadras. ¡Les toca caminar, equipo!",
+    "¡Dos punticos! La pista iba bien, pero la conexión cerebral tenía interferencia.",
+    "¡El {s} los estaba esperando! Llegaron al {g} con dos cuadras de trancón.",
+    "¡{g} por {s}! El VAR les anuló el gol, pero les dejó un puntico.",
+    "¡A dos! La intuición hizo el cálculo y después le sumó la propina.",
+    "¡{g}! Hay dos puntos entre ustedes y el {s}, no dos países. ¡Todavía hay esperanza!",
+    "¡{s} era! El equipo se equivocó en dos paradas de TransMilenio.",
+    "¡A dos puntos! El radar familiar encontró el barrio, pero no la casa.",
+    "¡{g} en vez de {s}! El mapa estaba bien; alguien lo leyó al revés.",
+    "¡A dos! Se ganaron un punto y una cita para calibrar la telepatía.",
+    "¡El {s} quedó dos sillas más allá! ¿Quién organizó mal la mesa?",
+    "¡{g}! La pista les apuntó al {s}, pero ustedes tenían el zoom demasiado alto.",
+    "¡A dos del acierto! Es como pedir dos empanadas y que te dejen solo el ají.",
+    "¡{g} cuando era {s}! El cerebro encontró la respuesta, pero buscó mal la dirección.",
+    "¡Dos puntos! Su bola de cristal tiene el brillo bajito.",
+    "¡El {s} y el {g} son vecinos de escalera! Les faltó subir o bajar dos escalones.",
+    "¡A dos! La neurona de la precisión pidió vacaciones anticipadas.",
+    "¡{g}! El {s} les dejó en visto. ¡Un puntico para que no se sientan ignorados!",
+    "¡A dos punticos! La pista salió con GPS y el equipo la siguió con Waze desactualizado.",
+    "¡Era {s}! Con dos puntos menos de imaginación se ganaban cinco.",
+    "¡{g} por {s}! El equipo encontró la calle, le faltaba el número de la casa.",
+    "¡A dos de distancia! Ya tienen la entrada a Hogwarts, les falta aprobar el examen.",
+    "¡El {s} ni estaba tan lejos del {g}! ¿Qué pasó, se les dañaron los ascensores?",
+    "¡Dos punticos! Suficiente para salvar un punto, insuficiente para presumir telepatía.",
+    "¡{g}! El {s} los saludó dos veces y siguieron de largo.",
+    "¡A dos del {s}! La adivinanza quedó en término medio, no tan cruda."
   ],
   [
-    "¡Pidieron la respuesta por Rappi y la dejaron en otro edificio!",
-    "¡La pista iba en avión y ustedes la buscaron en la terminal de buses!",
-    "¡El número tomó un desvío y ustedes se quedaron comprando mango!",
-    "¡El Wi-Fi cerebral estaba conectado al televisor de la abuela!",
-    "¡Google Maps ya les está ofreciendo rutas turísticas!",
-    "¡La pista dijo derecha y ustedes aprovecharon para conocer el pueblo!",
-    "¡Esa bola de cristal estaba en modo avión!",
-    "¡Mandaron la intuición por correo y se devolvió al remitente!",
-    "¡Le pusieron tanta imaginación que ya salió una telenovela!",
-    "¡El número les dejó la puerta abierta y entraron por la chimenea!",
-    "¡La pista era una arepa y terminaron pidiendo sushi!",
-    "¡La respuesta estaba en el menú, pero ustedes pidieron la cuenta!",
-    "¡La neurona del sentido de orientación se fue a vacaciones!",
-    "¡Le apuntaron a la piñata y terminaron estrenando escoba!",
-    "¡El número les mandó un audio de dos segundos y lo interpretaron como un podcast!"
+    "Era {s} y dijeron {g}. ¡La pista mandó ubicación y abrieron la de otra fiesta!",
+    "¡{d} puntos de distancia! La brújula del equipo acaba de pedir vacaciones.",
+    "¡Del {s} al {g}! ¿Estaban adivinando esta pregunta o la de la ronda pasada?",
+    "¡A {d} puntos! Ni con tres pistas extra se arregla ese desvío.",
+    "¡{g}! El {s} se quedó esperando y ustedes ya iban de paseo.",
+    "¡{d} puntos de diferencia! El GPS les está ofreciendo una ruta alternativa.",
+    "¡Era {s}! Ustedes llegaron al {g} con la seguridad de quien no miró el mapa.",
+    "¡A {d}! Esa telepatía sí necesita reiniciar el módem.",
+    "¡Dijeron {g}, salió {s}! Les cobraron {p} puntos por tomar el camino largo.",
+    "¡{d} de distancia! El VAR ni necesitó repetir la jugada.",
+    "¡{g} por {s}! De la pista a la respuesta hubo un trancón considerable.",
+    "¡A {d}! La próxima ronda vamos a prestarles una brújula junto al dado.",
+    "¡El {s} estaba en la escala y ustedes hicieron turismo por el {g}!",
+    "¡{d} de distancia! La adivinanza salió en bus, la respuesta en otro bus.",
+    "¡{g} cuando era {s}! Ya no fue intuición, fue improvisación artística."
   ],
   [
-    "¡La pista estaba en Bogotá y ustedes en Marte! 🚀",
-    "¡Con esa distancia no toca sumar puntos, toca sumar millas!",
-    "¡Hasta la NASA está intentando localizar esa respuesta!",
-    "¡El número estaba en la sala y ustedes lo buscaron en el Triángulo de las Bermudas!",
-    "¡Esa respuesta no llegó tarde: llegó en otro huso horario!",
-    "¡La brújula renunció y pidió traslado a otro equipo!",
-    "¡El GPS dice: «Recalculando... desde ayer»!",
-    "¡Mandaron la respuesta por paloma mensajera y terminó en una finca de Boyacá!",
-    "¡Los alienígenas recibieron la pista antes que ustedes! 👽",
-    "¡Les faltó un pasaporte, una visa y tres conexiones!",
-    "¡La pista era una empanada y ustedes abrieron un restaurante en Japón!",
-    "¡¡Houston, tenemos un problema con la telepatía!!",
-    "¡Ni el niño Dios sabía adónde iba esa respuesta!",
-    "¡Eso no fue una adivinanza: fue una misión de exploración interplanetaria!",
-    "¡La pista salió de Bogotá y esa respuesta ya está pidiendo permiso de aterrizaje en la Luna!"
+    "¡El {s} estaba en Bogotá y el {g} aterrizó en Marte! 🚀",
+    "¡{d} puntos de distancia! No toca sumar puntos, toca sumar millas.",
+    "¡Dijeron {g}, era {s}! Hasta la NASA está intentando localizar esa respuesta.",
+    "¡El {s} estaba en la sala y el {g} en el Triángulo de las Bermudas!",
+    "¡{d} puntos! Esa respuesta llegó en otro huso horario.",
+    "¡Del {s} al {g}! La brújula renunció y pidió traslado al otro equipo.",
+    "¡A {d}! El GPS sigue diciendo «Recalculando» desde el año pasado.",
+    "¡Era {s}! Mandaron el {g} por paloma mensajera y terminó en otra región.",
+    "¡{g} por {s}! Los extraterrestres estuvieron más cerca que ustedes.",
+    "¡Para ir del {g} al {s} necesitan pasaporte, visa y tres conexiones!",
+    "¡{d} puntos de diferencia! No fue una pista, fue una misión interplanetaria.",
+    "¡Houston, tenemos un problema! El {s} está desaparecido desde que dijeron {g}.",
+    "¡Era {s}! Ni el Niño Dios sabe de dónde salió ese {g}.",
+    "¡Del {g} al {s}! La respuesta ya está pidiendo permiso para aterrizar en la Luna.",
+    "¡{d} puntos de diferencia! A esa distancia hasta el dato necesita un vuelo de conexión."
   ]
 ];
-const reactionUsed=reactionGroups.map(()=>new Set());
-function pickReaction(distance){const group=distance===0?0:distance===1?1:distance===2?2:distance<=5?3:4;const used=reactionUsed[group],list=reactionGroups[group];let available=list.filter((_,i)=>!used.has(i));if(!available.length){used.clear();available=list.slice()}if(available.length>1)available=available.filter(x=>x!==roundMessage);const result=available[random(available.length)];used.add(list.indexOf(result));return result}
+const reactionUsed=reactionGroups.map(()=>new Set()),reactionLast=reactionGroups.map(()=>-1);
+function pickReaction(distance){const group=distance===0?0:distance===1?1:distance===2?2:distance<=5?3:4;const used=reactionUsed[group],list=reactionGroups[group];let indices=list.map((_,i)=>i).filter(i=>!used.has(i));if(!indices.length){used.clear();indices=list.map((_,i)=>i)}if(indices.length>1)indices=indices.filter(i=>i!==reactionLast[group]);const i=indices[random(indices.length)];used.add(i);reactionLast[group]=i;const values={s:String(secret),g:String(guess),d:String(distance),p:String(Math.abs(roundPoints(distance)))};return list[i].replace(/\{([sgdp])\}/g,(_,k)=>values[k])}
+
 
 // Sound effects generated with Sound and edited into a loop and three-burst alarm.
 const tickAudio=new Audio("data:audio/mpeg;base64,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qqqqqqqqqqqqqqqqqqqqqqqqqqr/82TEfAAAA0gAAAAAqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/82TEfAAAA0gAAAAAqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/82TEfAAAA0gAAAAAqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/82TEfAAAA0gAAAAAqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/82TEfAAAA0gAAAAAqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/82TEfAAAA0gAAAAAqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/82TEfAAAA0gAAAAAqqqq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qqqqqqqqqqqqqqqqqqqqqqqqqqr/82TEfAAAA0gAAAAAqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/82TEfAAAA0gAAAAAqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/82TEfAAAA0gAAAAAqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/82TEfAAAA0gAAAAAqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/82TEfAAAA0gAAAAAqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/82TEfAAAA0gAAAAAqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/82TEfAAAA0gAAAAAqqqqqqqqqkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/82TEfAAAA0gAAAAAqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo=");
@@ -464,22 +465,33 @@ body{background:radial-gradient(ellipse at 12% 0,#245e54 0,transparent 44%),radi
 .p-question.result-view .p-prompt.long{font-size:clamp(33px,min(4.7vw,6.8vh),120px)}
 .p-question.result-view .p-stage{font-size:clamp(12px,1.1vw,23px);padding:5px 13px}
 @media(min-width:751px) and (max-height:850px){.p-question.result-view .p-emoji{display:none}.p-question.result-view .p-prompt{font-size:clamp(32px,min(4.7vw,6.6vh),58px)}.p-question.result-view .p-prompt.long{font-size:clamp(30px,min(4.3vw,6.1vh),53px)}.p-question.result-view .p-center{padding-bottom:8px}.p-question.result-view .p-stage{font-size:12px;padding:4px 12px}.p-question.result-view .p-endpoint b{height:36px;font-size:31px}.p-question.result-view .p-status{font-size:15px}}
+
+.p-clock-content{display:contents}.p-clock-content[hidden]{display:none!important}
+.p-round-score{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;width:100%;text-align:center;animation:revealIn .35s both;line-height:1}
+.p-round-score b{font-size:clamp(55px,min(7vw,10vh),160px);line-height:.95;font-weight:950;color:#cffbe0;font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+.p-round-score span{font-size:clamp(16px,min(1.6vw,2.5vh),34px);line-height:1.1;font-weight:900;color:#fffaf0;letter-spacing:.02em}.p-round-score small{font-size:clamp(13px,1.25vw,24px);font-weight:750;color:#d2e3dd;line-height:1.2;text-wrap:balance}
+.p-timer.result-panel{background:linear-gradient(135deg,#1b6444,#124332);border:3px solid #a1e7be;box-shadow:0 0 0 4px #a1e7be30,0 8px 0 #07171466}.p-timer.result-panel.loss{background:linear-gradient(145deg,#8b3935,#5d2d30);border-color:#ffb0a1;box-shadow:0 0 0 4px #ffb0a12a,0 8px 0 #07171466}.p-timer.result-panel.loss .p-round-score b{color:#ffcfbe}
+.p-team-delta{display:inline-flex;padding:5px 10px;margin-top:5px;border-radius:9px;font-size:clamp(16px,1.5vw,29px);font-weight:950;line-height:1.15;color:#0d5036;background:#b7f5cf}.p-team-delta.loss{background:#ffc2b5;color:#721f20}
+.p-question.result-view .p-emoji{display:none}.p-question.result-view .p-center{padding:1px 0 7px;gap:3px}.p-question.result-view .p-tick{height:clamp(42px,6vh,102px)}.p-question.result-view .p-endpoint b{height:clamp(35px,5vh,80px)}.p-question.result-view .p-prompt{font-size:clamp(33px,min(5vw,6.7vh),110px)}.p-question.result-view .p-prompt.long{font-size:clamp(30px,min(4.6vw,6.2vh),100px)}
+.p-answers.revealed{grid-template-columns:1fr 1fr 1fr;margin-top:clamp(12px,1.5vh,24px)}
+@media(max-width:750px){.p-timer.result-panel{display:flex;flex-direction:column}.p-round-score{flex-direction:row;gap:10px}.p-round-score b{font-size:42px}.p-round-score span{font-size:15px}.p-round-score small{font-size:12px}.p-team-delta{font-size:12px;padding:3px 5px}.p-question.result-view .p-prompt,.p-question.result-view .p-prompt.long{font-size:32px}}
+@media(min-width:751px) and (max-height:850px){.p-round-score b{font-size:clamp(48px,8.8vh,74px)}.p-round-score{gap:2px}.p-round-score span{font-size:16px}.p-round-score small{font-size:13px}.p-team-delta{font-size:14px;padding:3px 7px;margin-top:3px}.p-question.result-view .p-prompt{font-size:clamp(32px,min(4.5vw,6.2vh),55px)}.p-question.result-view .p-prompt.long{font-size:clamp(30px,min(4.15vw,5.9vh),51px)}}
 </style></head><body><main class="p-shell" id="publicRoot">
 <header class="p-top"><div class="p-top-brand"><span class="p-logo" aria-hidden="true">✳</span><div>Entre 0 y 10<small>Noche en familia</small></div></div><span class="p-round-chip" id="pRound">RONDA 01</span><div class="p-display-actions"><button class="p-full" id="pClockToggle" aria-pressed="true">⏱ Ocultar reloj</button><button class="p-full" id="pFull">⛶ Pantalla completa</button></div></header>
 <section class="p-board" id="pBoard" aria-label="Marcador y reloj">
-<div class="p-team" id="pTeam0"><div><div class="p-team-name" id="pName0">Equipo 1</div><div class="p-team-sub" id="pInfo0"></div></div><strong class="p-team-score" id="pScore0">0</strong></div>
-<div class="p-timer" id="pClock"><strong id="pTimer">01:00</strong><span id="pTimerState">Tiempo de ronda</span><div class="p-timer-track" role="progressbar" id="pTimerTrack" aria-label="Tiempo restante" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60"><i class="p-timer-fill" id="pTimerFill"></i></div></div>
-<div class="p-team" id="pTeam1"><div><div class="p-team-name" id="pName1">Equipo 2</div><div class="p-team-sub" id="pInfo1"></div></div><strong class="p-team-score" id="pScore1">0</strong></div></section>
+<div class="p-team" id="pTeam0"><div><div class="p-team-name" id="pName0">Equipo 1</div><div class="p-team-sub" id="pInfo0"></div><div><span class="p-team-delta" id="pTeamDelta0" hidden></span></div></div><strong class="p-team-score" id="pScore0">0</strong></div>
+<div class="p-timer" id="pClock"><div class="p-clock-content" id="pClockContent"><strong id="pTimer">01:00</strong><span id="pTimerState">Tiempo de ronda</span><div class="p-timer-track" role="progressbar" id="pTimerTrack" aria-label="Tiempo restante" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60"><i class="p-timer-fill" id="pTimerFill"></i></div></div><div class="p-round-score" id="pRoundScore" hidden><b id="pRoundScoreValue">—</b><span>PUNTOS DE LA RONDA</span><small id="pRoundScoreTeam"></small></div></div>
+<div class="p-team" id="pTeam1"><div><div class="p-team-name" id="pName1">Equipo 2</div><div class="p-team-sub" id="pInfo1"></div><div><span class="p-team-delta" id="pTeamDelta1" hidden></span></div></div><strong class="p-team-score" id="pScore1">0</strong></div></section>
 <section class="p-question" id="pQuestion"><div class="p-center"><span class="p-stage" id="pStage">Esperando pista</span><div class="p-emoji" id="pEmoji" aria-hidden="true"></div><h1 class="p-prompt" id="pPrompt"></h1><p class="p-status" id="pStatus"></p></div>
 <div><div class="p-endpoints"><div class="p-endpoint"><b>0</b><span id="pLow"></span></div><div class="p-endpoint"><b>10</b><span id="pHigh"></span></div></div><div class="p-scale" id="pScale" aria-label="Escala del cero al diez"></div>
 <div class="p-answers" id="pAnswers" hidden><div class="p-answer chosen"><b id="pGuess">—</b><span>Elección<br>del equipo</span></div><div class="p-answer correct" id="pCorrectCard" hidden><b id="pCorrect">—</b><span>✓ Número<br>correcto</span></div><div class="p-answer delta" id="pDeltaCard" hidden><b id="pDelta">—</b><span>Puntos<br>de esta ronda</span></div></div><p class="p-reaction" id="pReaction" hidden></p><p class="p-distance" id="pDistance" hidden></p></div></section>
 <footer class="p-footer"><div class="p-deckline"><span id="pDeck"></span><div class="p-deck-track"><i class="p-deck-fill" id="pDeckFill"></i></div></div></footer><div class="p-stale" id="pStale" hidden>El control se desconectó. Abre una nueva proyección desde la ventana principal.</div></main><div class="p-confetti" id="pConfetti" aria-hidden="true"></div></body></html>`;
 function projectionDocument(){if(!projectionWindow||projectionWindow.closed)return null;try{const d=projectionWindow.document;return d.getElementById("publicRoot")?d:null}catch(e){return null}}
 function projectionButton(){const connected=!!projectionDocument();$("projectionBtn").classList.toggle("connected",connected);$("projectionBtn").innerHTML=connected?'📺 <span class="projection-label">Proyección abierta</span>':'📺 <span class="projection-label">Proyección</span>'}
-function openProjection(){const existing=projectionDocument();if(existing){projectionWindow.focus();return}const w=window.open("","_blank","popup,width=1280,height=800,resizable=yes");if(!w){alert("Permite las ventanas emergentes para abrir la proyección.");return}try{projectionWindow=w;const d=w.document;d.open();d.write(projectionMarkup);d.close();const scale=d.getElementById("pScale");for(let i=0;i<11;i++){const t=d.createElement("div");t.id="pTick"+i;t.className="p-tick";t.textContent=i;t.style.setProperty("--c",colors[i]);scale.append(t)}d.getElementById("pClockToggle").onclick=()=>{const clock=d.getElementById("pClock"),hide=!clock.hidden;clock.hidden=hide;d.getElementById("pBoard").classList.toggle("no-clock",hide);const b=d.getElementById("pClockToggle");b.textContent=hide?"⏱ Mostrar reloj":"⏱ Ocultar reloj";b.setAttribute("aria-pressed",String(!hide))};d.getElementById("pFull").onclick=async()=>{try{if(d.fullscreenElement)await d.exitFullscreen();else if(d.documentElement.requestFullscreen)await d.documentElement.requestFullscreen()}catch(e){w.alert("Usa F11 con la ventana de proyección activa.")}};w.addEventListener("beforeunload",()=>{if(projectionWindow===w){projectionWindow=null;projectionButton()}});projectionButton();syncProjection();w.focus()}catch(e){projectionWindow=null;w.close();projectionButton();alert("No se pudo abrir la proyección. Usa el botón para abrirla de nuevo.")}}
+function openProjection(){const existing=projectionDocument();if(existing){projectionWindow.focus();return}const w=window.open("","_blank","popup,width=1280,height=800,resizable=yes");if(!w){alert("Permite las ventanas emergentes para abrir la proyección.");return}try{projectionWindow=w;const d=w.document;d.open();d.write(projectionMarkup);d.close();const scale=d.getElementById("pScale");for(let i=0;i<11;i++){const t=d.createElement("div");t.id="pTick"+i;t.className="p-tick";t.textContent=i;t.style.setProperty("--c",colors[i]);scale.append(t)}d.getElementById("pClockToggle").onclick=()=>{projectionClockVisible=!projectionClockVisible;syncProjectionTimer()};d.getElementById("pFull").onclick=async()=>{try{if(d.fullscreenElement)await d.exitFullscreen();else if(d.documentElement.requestFullscreen)await d.documentElement.requestFullscreen()}catch(e){w.alert("Usa F11 con la ventana de proyección activa.")}};w.addEventListener("beforeunload",()=>{if(projectionWindow===w){projectionWindow=null;projectionButton()}});projectionButton();syncProjection();w.focus()}catch(e){projectionWindow=null;w.close();projectionButton();alert("No se pudo abrir la proyección. Usa el botón para abrirla de nuevo.")}}
 $("projectionBtn").onclick=openProjection;
-function syncProjectionTimer(){const d=projectionDocument();if(!d)return;const t=d.getElementById("pTimer");t.textContent=seconds===0?"¡Tiempo!":String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");t.classList.toggle("urgent",seconds<=10&&(timerId!==null||seconds===0));t.classList.toggle("expired",seconds===0);d.getElementById("pTimerState").textContent=seconds===0?"¡Se acabó el tiempo!":timerId!==null?(seconds<=10?"¡Últimos segundos!":"Cuenta atrás"):phase==="playing"&&seconds<duration?"En pausa":"Tiempo de ronda";const clock=d.getElementById("pClock");clock.classList.toggle("running",timerId!==null);clock.classList.toggle("urgent",seconds<=10&&(timerId!==null||seconds===0));d.getElementById("pTimerFill").style.width=(100*seconds/duration)+"%";const track=d.getElementById("pTimerTrack");track.setAttribute("aria-valuemax",String(duration));track.setAttribute("aria-valuenow",String(seconds))}
-function syncProjection(){const d=projectionDocument();if(!d){projectionButton();return}if(!card)return;const put=(id,value)=>{d.getElementById(id).textContent=value};const show=(id,visible)=>{d.getElementById(id).hidden=!visible};const revealed=phase==="revealed",hasGuess=guess!==null;d.getElementById("pQuestion").classList.toggle("guess-view",hasGuess&&!revealed);d.getElementById("pQuestion").classList.toggle("result-view",revealed);for(let i=0;i<2;i++){const t=teams[i];put("pName"+i,t.name);put("pScore"+i,t.score);put("pInfo"+i,i===activeTeam?(revealed?"Ronda terminada":"● En juego"):"En espera");d.getElementById("pTeam"+i).classList.toggle("active",i===activeTeam);d.getElementById("pScore"+i).classList.toggle("negative",t.score<0)}put("pEmoji",card.emoji);put("pPrompt",card.prompt);d.getElementById("pPrompt").classList.toggle("long",card.prompt.length>42);put("pLow",card.low);put("pHigh",card.high);put("pStatus",revealed?"Resultado de "+teams[activeTeam].name:phase==="playing"?teams[activeTeam].name+": ¡adivinen el número!":"Turno de "+teams[activeTeam].name);put("pStage",revealed?"Resultado":phase==="playing"?"¡A jugar!":"Esperando pista");d.getElementById("pStage").classList.toggle("playing",phase==="playing");d.getElementById("pStage").classList.toggle("revealed",revealed);for(let i=0;i<=10;i++){const t=d.getElementById("pTick"+i);t.classList.toggle("selected",hasGuess&&guess===i);t.classList.toggle("answer",revealed&&secret===i)}show("pAnswers",hasGuess);d.getElementById("pAnswers").classList.toggle("pending",hasGuess&&!revealed);d.getElementById("pAnswers").classList.toggle("revealed",revealed);put("pGuess",hasGuess?guess:"—");show("pCorrectCard",revealed);show("pDeltaCard",revealed);put("pCorrect",revealed?secret:"—");const delta=revealed?roundPoints(Math.abs(guess-secret)):null;put("pDelta",revealed?signed(delta):"—");d.getElementById("pDeltaCard").classList.toggle("loss",revealed&&delta<0);show("pReaction",revealed&&!!roundMessage);put("pReaction",revealed?roundMessage:"");d.getElementById("pReaction").classList.toggle("loss",revealed&&delta<0);show("pDistance",revealed);put("pDistance",revealed?"Distancia: "+Math.abs(guess-secret)+" · Total "+teams[activeTeam].name+": "+teams[activeTeam].score+" pts":"");put("pRound","RONDA "+String(round).padStart(2,"0"));put("pDeck",used.size+" / "+bank.length+" preguntas vistas");d.getElementById("pDeckFill").style.width=(100*used.size/bank.length)+"%";syncProjectionTimer()}
+function syncProjectionTimer(){const d=projectionDocument();if(!d)return;const t=d.getElementById("pTimer");t.textContent=seconds===0?"¡Tiempo!":String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");t.classList.toggle("urgent",seconds<=10&&(timerId!==null||seconds===0));t.classList.toggle("expired",seconds===0);d.getElementById("pTimerState").textContent=seconds===0?"¡Se acabó el tiempo!":timerId!==null?(seconds<=10?"¡Últimos segundos!":"Cuenta atrás"):phase==="playing"&&seconds<duration?"En pausa":"Tiempo de ronda";const clock=d.getElementById("pClock"),revealed=phase==="revealed",delta=revealed?roundPoints(Math.abs(guess-secret)):null;clock.hidden=!projectionClockVisible&&!revealed;d.getElementById("pBoard").classList.toggle("no-clock",clock.hidden);d.getElementById("pClockContent").hidden=revealed;const score=d.getElementById("pRoundScore");score.hidden=!revealed;d.getElementById("pRoundScoreValue").textContent=revealed?signed(delta):"—";d.getElementById("pRoundScoreTeam").textContent=revealed?teams[activeTeam].name+" · Total: "+teams[activeTeam].score:"";clock.classList.toggle("result-panel",revealed);clock.classList.toggle("loss",revealed&&delta<0);clock.classList.toggle("running",!revealed&&timerId!==null);clock.classList.toggle("urgent",!revealed&&seconds<=10&&(timerId!==null||seconds===0));const toggle=d.getElementById("pClockToggle");toggle.textContent=projectionClockVisible?"⏱ Ocultar reloj":"⏱ Mostrar reloj";toggle.setAttribute("aria-pressed",String(projectionClockVisible));d.getElementById("pTimerFill").style.width=(100*seconds/duration)+"%";const track=d.getElementById("pTimerTrack");track.setAttribute("aria-valuemax",String(duration));track.setAttribute("aria-valuenow",String(seconds))}
+function syncProjection(){const d=projectionDocument();if(!d){projectionButton();return}if(!card)return;const put=(id,value)=>{d.getElementById(id).textContent=value};const show=(id,visible)=>{d.getElementById(id).hidden=!visible};const revealed=phase==="revealed",hasGuess=guess!==null;d.getElementById("pQuestion").classList.toggle("guess-view",hasGuess&&!revealed);d.getElementById("pQuestion").classList.toggle("result-view",revealed);for(let i=0;i<2;i++){const t=teams[i];put("pName"+i,t.name);put("pScore"+i,t.score);put("pInfo"+i,i===activeTeam?(revealed?"Ronda terminada":"● En juego"):"En espera");d.getElementById("pTeam"+i).classList.toggle("active",i===activeTeam);d.getElementById("pScore"+i).classList.toggle("negative",t.score<0);const badge=d.getElementById("pTeamDelta"+i),showBadge=revealed&&i===activeTeam,points=showBadge?roundPoints(Math.abs(guess-secret)):null;badge.hidden=!showBadge;badge.textContent=showBadge?signed(points)+" esta ronda":"";badge.classList.toggle("loss",showBadge&&points<0)}put("pEmoji",card.emoji);put("pPrompt",card.prompt);d.getElementById("pPrompt").classList.toggle("long",card.prompt.length>42);put("pLow",card.low);put("pHigh",card.high);put("pStatus",revealed?"Resultado de "+teams[activeTeam].name:phase==="playing"?teams[activeTeam].name+": ¡adivinen el número!":"Turno de "+teams[activeTeam].name);put("pStage",revealed?"Resultado":phase==="playing"?"¡A jugar!":"Esperando pista");d.getElementById("pStage").classList.toggle("playing",phase==="playing");d.getElementById("pStage").classList.toggle("revealed",revealed);for(let i=0;i<=10;i++){const t=d.getElementById("pTick"+i);t.classList.toggle("selected",hasGuess&&guess===i);t.classList.toggle("answer",revealed&&secret===i)}show("pAnswers",hasGuess);d.getElementById("pAnswers").classList.toggle("pending",hasGuess&&!revealed);d.getElementById("pAnswers").classList.toggle("revealed",revealed);put("pGuess",hasGuess?guess:"—");show("pCorrectCard",revealed);show("pDeltaCard",revealed);put("pCorrect",revealed?secret:"—");const delta=revealed?roundPoints(Math.abs(guess-secret)):null;put("pDelta",revealed?signed(delta):"—");d.getElementById("pDeltaCard").classList.toggle("loss",revealed&&delta<0);show("pReaction",revealed&&!!roundMessage);put("pReaction",revealed?roundMessage:"");d.getElementById("pReaction").classList.toggle("loss",revealed&&delta<0);show("pDistance",revealed);put("pDistance",revealed?"Distancia: "+Math.abs(guess-secret)+" · Total "+teams[activeTeam].name+": "+teams[activeTeam].score+" pts":"");put("pRound","RONDA "+String(round).padStart(2,"0"));put("pDeck",used.size+" / "+bank.length+" preguntas vistas");d.getElementById("pDeckFill").style.width=(100*used.size/bank.length)+"%";syncProjectionTimer()}
 
 function projectionConfetti(n){const d=projectionDocument();if(!d)return;const el=d.getElementById("pConfetti");if(!el)return;el.replaceChildren();for(let i=0;i<n;i++){const p=d.createElement("i");p.style.cssText="--x:"+random(100)+"%;--color:"+["#ffd47b","#f68d78","#9be5b7","#b9dfff","#fff4d8","#e4c6ff"][random(6)]+";--size:"+(8+random(12))+"px;--duration:"+(1.8+Math.random()*2.2)+"s;--delay:"+random(500)+"ms;--drift:"+(random(360)-180)+"px";el.append(p)}setTimeout(()=>{if(projectionDocument()===d)el.replaceChildren()},4800)}
 function advance(){activeTeam=1-activeTeam;newCard()}
